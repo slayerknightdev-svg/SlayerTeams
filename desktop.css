@@ -2272,7 +2272,8 @@ body {
 }
 
 #view-chat .meeting-call-button {
-    width: auto !important;
+    width: 150px !important;
+    max-width: 150px !important;
     height: 36px !important;
     border-radius: 9px !important;
     background: #5b67d8 !important;
@@ -2280,10 +2281,36 @@ body {
     padding: 0 12px !important;
     font-size: 12px !important;
     font-weight: 700;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    line-height: 36px;
+    text-overflow: ellipsis;
 }
 
 #view-chat .meeting-call-button:hover {
     background: #6974df !important;
+}
+
+#view-chat .chat-header {
+    overflow: hidden;
+}
+
+#view-chat .chat-call-actions {
+    flex: 0 0 auto;
+}
+
+#view-chat .chat-main {
+    min-height: 0;
+    overflow: hidden;
+}
+
+#view-chat .chat-box {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#view-chat .team-chat {
+    overflow: hidden;
 }
 
 #view-chat .chat-call-actions > button {
