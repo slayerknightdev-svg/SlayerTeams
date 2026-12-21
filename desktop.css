@@ -1717,3 +1717,86 @@ body.tool-menu-active {
         max-width: 86%;
     }
 }
+
+/* Full-width professional desktop/chat reset */
+.desk-layout {
+    background: #0b0d12;
+}
+
+.desk-content {
+    background: #0b0d12;
+}
+
+.desk-main {
+    max-width: none;
+    width: 100%;
+}
+
+#view-chat {
+    width: 100%;
+}
+
+.team-chat {
+    width: 100%;
+    height: calc(100vh - 142px);
+    min-height: 620px;
+    grid-template-columns: 300px minmax(0, 1fr);
+    border: 1px solid #252a35;
+    border-radius: 12px;
+    background: #12151c;
+}
+
+.chat-channels {
+    background: #11141b;
+    border-right-color: #242936;
+}
+
+.chat-main {
+    background: #11151d;
+    background-image: none;
+}
+
+.chat-header {
+    background: #151922;
+    border-bottom-color: #292e3a;
+}
+
+.chat-box {
+    background:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,.018) 1px, transparent 1px)
+        #10141c;
+    background-size: 22px 22px;
+}
+
+.chat-composer {
+    width: auto;
+    background: #171b24;
+    border-color: #303644;
+}
+
+.chat-channel.active,
+.chat-channel:hover {
+    background: #233149;
+}
+
+.chat-bubble {
+    background: #1d2430;
+}
+
+.chat-message.mine .chat-bubble {
+    background: #285b87;
+}
+
+@media (max-width: 960px) {
+    .team-chat {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .team-chat {
+        height: calc(100vh - 116px);
+        min-height: 520px;
+        grid-template-columns: 62px minmax(0, 1fr);
+    }
+}
