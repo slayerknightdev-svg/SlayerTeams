@@ -162,6 +162,7 @@ const chatInput = document.getElementById('chatInput');
 const chatBox = document.getElementById('chatBox');
 const chatChannelTitle = document.getElementById('chatChannelTitle');
 const chatChannels = document.querySelectorAll('.chat-channel');
+const chatSearch = document.getElementById('chatSearch');
 let activeChatChannel = 'umumiy';
 const chatAttachBtn = document.getElementById('chatAttachBtn');
 const chatFileInput = document.getElementById('chatFileInput');
@@ -185,15 +186,16 @@ function accountInfo() {
 }
 
 function appendChatMessage(message, sender = accountInfo()) {
+    const current = accountInfo();
+    const mine = sender.name === current.name;
     const article = document.createElement('article');
-    article.className = 'chat-message';
-    article.innerHTML = `
-        <div class="chat-avatar blue">${sender.initials}</div>
-        <div><div class="chat-meta"><strong></strong><time></time></div><p></p></div>
-    `;
-    article.querySelector('strong').textContent = sender.name;
-    article.querySelector('time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    article.className = `chat-message${mine ? ' mine' : ''}`;
+    article.innerHTML = mine
+        ? '<div class="chat-bubble"><p></p><time></time></div>'
+        : `<div class="chat-avatar blue">${sender.initials}</div><div class="chat-bubble"><div class="chat-meta"><strong></strong></div><p></p><time></time></div>`;
+    if (!mine) article.querySelector('strong').textContent = sender.name;
     article.querySelector('p').textContent = message;
+    article.querySelector('time').textContent = `${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ✓✓`;
     chatBox.appendChild(article);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -216,9 +218,22 @@ chatChannels.forEach((channel) => {
         chatChannels.forEach((item) => item.classList.remove('active'));
         channel.classList.add('active');
         activeChatChannel = channel.dataset.channel;
-        chatChannelTitle.textContent = `# ${activeChatChannel}`;
+        const channelNames = {
+            umumiy: 'Slayer Teams',
+            loyihalar: 'Loyihalar',
+            minecraft: 'Minecraft',
+            support: 'Support'
+        };
+        chatChannelTitle.textContent = channelNames[activeChatChannel] || activeChatChannel;
         chatInput.placeholder = `# ${activeChatChannel} kanaliga xabar yozing`;
         chatInput.focus();
+    });
+});
+
+chatSearch?.addEventListener('input', () => {
+    const query = chatSearch.value.trim().toLowerCase();
+    chatChannels.forEach((channel) => {
+        channel.hidden = Boolean(query) && !channel.textContent.toLowerCase().includes(query);
     });
 });
 
