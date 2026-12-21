@@ -655,7 +655,7 @@ body {
 .chat-main {
     min-width: 0;
     display: grid;
-    grid-template-rows: 68px 1fr auto;
+    grid-template-rows: 68px auto 1fr auto;
 }
 
 .chat-header {
@@ -664,6 +664,79 @@ body {
     justify-content: space-between;
     padding: 0 18px;
     border-bottom: 1px solid var(--border-color);
+}
+
+.chat-call-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chat-call-actions > button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #1b1c22;
+    color: #e6e6ea;
+    cursor: pointer;
+}
+
+.chat-call-actions > button:hover {
+    border-color: #0078d4;
+    background: rgba(0, 120, 212, 0.18);
+}
+
+.meeting-stage {
+    position: relative;
+    height: 230px;
+    border-bottom: 1px solid var(--border-color);
+    background: #090a0d;
+}
+
+.meeting-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #090a0d;
+}
+
+.meeting-status {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    padding: 5px 9px;
+    color: #fff;
+    font-size: 11px;
+}
+
+.meeting-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    display: flex;
+    gap: 7px;
+    transform: translateX(-50%);
+}
+
+.meeting-controls button {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(24, 24, 29, 0.92);
+    color: white;
+    padding: 7px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.meeting-controls button.off {
+    background: #c42b1c;
+}
+
+.meeting-controls button:last-child {
+    background: #c42b1c;
 }
 
 .chat-header div:first-child { display: grid; }
@@ -765,6 +838,25 @@ body {
 }
 .chat-send { background: #0078d4; color: white; }
 .chat-send:hover { background: #106ebe; }
+
+.server-upload-box {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    border: 1px dashed #45464f;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.server-upload-box small,
+.upload-status {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+}
+
+.upload-status { min-height: 16px; margin: 0; }
 
 .support-form,
 .settings-box {

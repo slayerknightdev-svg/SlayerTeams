@@ -197,8 +197,22 @@
                         <div class="chat-main">
                             <header class="chat-header">
                                 <div><strong id="chatChannelTitle"># umumiy</strong><small>Jamoa umumiy muhiti</small></div>
-                                <div class="chat-members"><span>A</span><span>AK</span><span>TM</span><small>+3</small></div>
+                                <div class="chat-call-actions">
+                                    <button type="button" id="startVoiceCall" title="Ovozli qo‘ng‘iroq">🎙</button>
+                                    <button type="button" id="startVideoCall" title="Video qo‘ng‘iroq">◉</button>
+                                    <button type="button" id="shareScreen" title="Ekranni ulashish">▣</button>
+                                    <div class="chat-members"><span>A</span><span>AK</span><span>TM</span><small>+3</small></div>
+                                </div>
                             </header>
+                            <div class="meeting-stage" id="meetingStage" hidden>
+                                <video id="localVideo" autoplay muted playsinline></video>
+                                <div class="meeting-status" id="meetingStatus">Media tayyorlanmoqda...</div>
+                                <div class="meeting-controls">
+                                    <button type="button" id="toggleMic" title="Mikrofonni yoqish/o‘chirish">Mic</button>
+                                    <button type="button" id="toggleCamera" title="Kamerani yoqish/o‘chirish">Camera</button>
+                                    <button type="button" id="leaveMeeting" title="Qo‘ng‘iroqni tugatish">Chiqish</button>
+                                </div>
+                            </div>
                             <div class="chat-box" id="chatBox" aria-live="polite">
                                 <div class="chat-day"><span>Bugun</span></div>
                                 <article class="chat-message">
@@ -211,7 +225,8 @@
                                 </article>
                             </div>
                             <form id="chatForm" class="chat-composer">
-                                <button type="button" class="chat-tool" aria-label="Fayl biriktirish">＋</button>
+                                <button type="button" class="chat-tool" id="chatAttachBtn" aria-label="Fayl biriktirish">＋</button>
+                                <input type="file" id="chatFileInput" hidden>
                                 <input type="text" id="chatInput" placeholder="# umumiy kanaliga xabar yozing" autocomplete="off">
                                 <button type="button" class="chat-tool" aria-label="Emoji">☺</button>
                                 <button type="submit" class="chat-send" aria-label="Yuborish">➤</button>
@@ -237,6 +252,12 @@
                 <section class="view-panel" id="view-plugins">
                     <div class="panel-box">
                         <h3>Pluginlar</h3>
+                        <div class="server-upload-box">
+                            <input type="file" id="pluginUploadInput" accept=".jar,.zip">
+                            <button type="button" id="pluginUploadBtn" class="add-btn">Pluginni serverga yuklash</button>
+                            <small>Server omboriga .jar yoki .zip fayl yuklanadi.</small>
+                            <p class="upload-status" id="pluginUploadStatus" aria-live="polite"></p>
+                        </div>
                         <div class="mini-grid">
                             <article class="mini-card">
                                 <h4>SlayerCore</h4>
@@ -257,6 +278,12 @@
                 <section class="view-panel" id="view-packs">
                     <div class="panel-box">
                         <h3>Sborkalar</h3>
+                        <div class="server-upload-box">
+                            <input type="file" id="packUploadInput" accept=".zip,.tar.gz,.7z">
+                            <button type="button" id="packUploadBtn" class="add-btn">Sborkani serverga yuklash</button>
+                            <small>Server omboriga .zip, .tar.gz yoki .7z fayl yuklanadi.</small>
+                            <p class="upload-status" id="packUploadStatus" aria-live="polite"></p>
+                        </div>
                         <div class="mini-grid">
                             <article class="mini-card">
                                 <h4>Survival Pack</h4>

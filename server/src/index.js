@@ -5,10 +5,30 @@ import { WebSocketServer } from 'ws';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import multer from 'multer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(__dirname, '../../data');
 const dataFile = path.join(dataDir, 'data.json');
+const uploadDir = path.resolve(__dirname, '../../uploads');
+await mkdir(uploadDir, { recursive: true });
+await mkdir(path.join(uploadDir, 'plugins'), { recursive: true });
+await mkdir(path.join(uploadDir, 'packs'), { recursive: true });
+
+const uploadStorage = multer.diskStorage({
+  destination: (_req, file, cb) => {
+    cb(null, path.join(uploadDir, file.fieldname === 'pack' ? 'packs' : 'plugins'));
+  },
+  filename: (_req, file, cb) => {
+    const safeName = path.basename(file.originalname).replace(/[^a-zA-Z0-9._-]/g, '_');
+    cb(null, `${Date.now()}-${safeName}`);
+  }
+});
+
+const upload = multer({
+  storage: uploadStorage,
+  limits: { fileSize: 250 * 1024 * 1024 }
+});
 
 const seed = {
   services: [
@@ -40,6 +60,7 @@ async function saveData(data) {
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
+app.use('/uploads', express.static(uploadDir));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
@@ -74,6 +95,16 @@ app.post('/api/messages', async (req, res) => {
   res.status(201).json(message);
 });
 
+app.post('/api/uploads/plugin', upload.single('plugin'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'Plugin fayli tanlanmagan.' });
+  res.status(201).json({ kind: 'plugin', name: req.file.originalname, url: `/uploads/plugins/${req.file.filename}` });
+});
+
+app.post('/api/uploads/pack', upload.single('pack'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'Sborka fayli tanlanmagan.' });
+  res.status(201).json({ kind: 'pack', name: req.file.originalname, url: `/uploads/packs/${req.file.filename}` });
+});
+
 app.use((error, _req, res, _next) => {
   console.error(error);
   res.status(500).json({ error: 'Serverda kutilmagan xatolik.' });
@@ -84,6 +115,20 @@ const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
 
 wss.on('connection', (socket) => {
   socket.send(JSON.stringify({ type: 'connected' }));
+  socket.on('message', (raw) => {
+    let packet;
+    try {
+      packet = JSON.parse(raw.toString());
+    } catch {
+      return;
+    }
+    if (packet.type !== 'chat' || typeof packet.message !== 'string') return;
+    wss.clients.forEach((client) => {
+      if (client !== socket && client.readyState === 1) {
+        client.send(JSON.stringify(packet));
+      }
+    });
+  });
 });
 
 const port = Number(process.env.PORT || 4000);

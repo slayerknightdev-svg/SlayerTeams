@@ -163,6 +163,53 @@ const chatBox = document.getElementById('chatBox');
 const chatChannelTitle = document.getElementById('chatChannelTitle');
 const chatChannels = document.querySelectorAll('.chat-channel');
 let activeChatChannel = 'umumiy';
+const chatAttachBtn = document.getElementById('chatAttachBtn');
+const chatFileInput = document.getElementById('chatFileInput');
+const meetingStage = document.getElementById('meetingStage');
+const localVideo = document.getElementById('localVideo');
+const meetingStatus = document.getElementById('meetingStatus');
+const toggleMic = document.getElementById('toggleMic');
+const toggleCamera = document.getElementById('toggleCamera');
+const leaveMeeting = document.getElementById('leaveMeeting');
+let mediaStream = null;
+let screenStream = null;
+
+function accountInfo() {
+    const accountKey = sessionStorage.getItem('slayer_desktop_account') || 'admin';
+    const accountLabels = {
+        admin: { initials: 'A', name: 'Administrator' },
+        'dev-akmal': { initials: 'AK', name: 'Akmal' },
+        'dev-timur': { initials: 'TM', name: 'Timur' }
+    };
+    return accountLabels[accountKey] || accountLabels.admin;
+}
+
+function appendChatMessage(message, sender = accountInfo()) {
+    const article = document.createElement('article');
+    article.className = 'chat-message';
+    article.innerHTML = `
+        <div class="chat-avatar blue">${sender.initials}</div>
+        <div><div class="chat-meta"><strong></strong><time></time></div><p></p></div>
+    `;
+    article.querySelector('strong').textContent = sender.name;
+    article.querySelector('time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    article.querySelector('p').textContent = message;
+    chatBox.appendChild(article);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+let desktopChatSocket = null;
+try {
+    desktopChatSocket = new WebSocket('ws://localhost:4000/ws');
+    desktopChatSocket.addEventListener('message', (event) => {
+        const packet = JSON.parse(event.data);
+        if (packet.type === 'chat' && packet.channel === activeChatChannel) {
+            appendChatMessage(packet.message, packet.sender || { initials: '?', name: 'Foydalanuvchi' });
+        }
+    });
+} catch {
+    desktopChatSocket = null;
+}
 
 chatChannels.forEach((channel) => {
     channel.addEventListener('click', () => {
@@ -179,28 +226,94 @@ chatForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const msg = chatInput.value.trim();
     if (!msg) return;
-
-    const accountKey = sessionStorage.getItem('slayer_desktop_account') || 'admin';
-    const accountLabels = {
-        admin: { initials: 'A', name: 'Administrator' },
-        'dev-akmal': { initials: 'AK', name: 'Akmal' },
-        'dev-timur': { initials: 'TM', name: 'Timur' }
-    };
-    const account = accountLabels[accountKey] || accountLabels.admin;
-    const article = document.createElement('article');
-    article.className = 'chat-message';
-    article.innerHTML = `
-        <div class="chat-avatar blue">${account.initials}</div>
-        <div>
-            <div class="chat-meta"><strong>${account.name}</strong><time>${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></div>
-            <p></p>
-        </div>
-    `;
-    article.querySelector('p').textContent = msg;
-    chatBox.appendChild(article);
-    chatBox.scrollTop = chatBox.scrollHeight;
+    const sender = accountInfo();
+    appendChatMessage(msg, sender);
+    if (desktopChatSocket?.readyState === WebSocket.OPEN) {
+        desktopChatSocket.send(JSON.stringify({ type: 'chat', channel: activeChatChannel, message: msg, sender }));
+    }
     chatInput.value = '';
     chatInput.focus();
+});
+
+async function startMeeting({ video, screen = false }) {
+    meetingStage.hidden = false;
+    meetingStatus.textContent = 'Ruxsat so‘ralmoqda...';
+    try {
+        if (screen) {
+            screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+            localVideo.srcObject = screenStream;
+            meetingStatus.textContent = 'Ekran ulashilmoqda';
+        } else {
+            mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video });
+            localVideo.srcObject = mediaStream;
+            meetingStatus.textContent = video ? 'Video qo‘ng‘iroq faol' : 'Ovozli qo‘ng‘iroq faol';
+        }
+    } catch {
+        meetingStatus.textContent = 'Media ruxsati berilmadi';
+        meetingStage.hidden = true;
+    }
+}
+
+document.getElementById('startVoiceCall')?.addEventListener('click', () => startMeeting({ video: false }));
+document.getElementById('startVideoCall')?.addEventListener('click', () => startMeeting({ video: true }));
+document.getElementById('shareScreen')?.addEventListener('click', () => startMeeting({ video: true, screen: true }));
+
+toggleMic?.addEventListener('click', () => {
+    const tracks = mediaStream?.getAudioTracks() || [];
+    if (tracks.length) tracks.forEach((track) => { track.enabled = !track.enabled; });
+    if (tracks.length) toggleMic.classList.toggle('off', !tracks[0].enabled);
+});
+
+toggleCamera?.addEventListener('click', () => {
+    const tracks = mediaStream?.getVideoTracks() || [];
+    if (tracks.length) tracks.forEach((track) => { track.enabled = !track.enabled; });
+    if (tracks.length) toggleCamera.classList.toggle('off', !tracks[0].enabled);
+});
+
+leaveMeeting?.addEventListener('click', () => {
+    mediaStream?.getTracks().forEach((track) => track.stop());
+    screenStream?.getTracks().forEach((track) => track.stop());
+    mediaStream = null;
+    screenStream = null;
+    localVideo.srcObject = null;
+    meetingStage.hidden = true;
+});
+
+chatAttachBtn?.addEventListener('click', () => chatFileInput.click());
+chatFileInput?.addEventListener('change', () => {
+    const file = chatFileInput.files?.[0];
+    if (file) appendChatMessage(`📎 Biriktirma: ${file.name} (${Math.ceil(file.size / 1024)} KB)`, accountInfo());
+});
+
+async function uploadServerFile(kind, inputId, statusId) {
+    const input = document.getElementById(inputId);
+    const status = document.getElementById(statusId);
+    const file = input?.files?.[0];
+    if (!file) {
+        status.textContent = 'Avval faylni tanlang.';
+        return;
+    }
+
+    status.textContent = 'Yuklanmoqda...';
+    const formData = new FormData();
+    formData.append(kind, file);
+    try {
+        const response = await fetch(`http://localhost:4000/api/uploads/${kind}`, { method: 'POST', body: formData });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Yuklash xatosi.');
+        status.textContent = `${result.name} serverga yuklandi.`;
+        input.value = '';
+    } catch (error) {
+        status.textContent = error.message || 'Server bilan aloqa yo‘q.';
+    }
+}
+
+document.getElementById('pluginUploadBtn')?.addEventListener('click', () => {
+    uploadServerFile('plugin', 'pluginUploadInput', 'pluginUploadStatus');
+});
+
+document.getElementById('packUploadBtn')?.addEventListener('click', () => {
+    uploadServerFile('pack', 'packUploadInput', 'packUploadStatus');
 });
 
 // Support
