@@ -1,0 +1,162 @@
+:root {
+    --bg-black: #050505;
+    --panel-bg: #0d0d10;
+    --border-color: rgba(255, 255, 255, 0.13);
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --accent-red: #ef4444;
+    --accent-yellow: #facc15;
+    --accent-yellow-hover: #fde047;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-black);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    align-self: flex-start;
+}
+
+.back-link:hover {
+    color: var(--accent-yellow);
+}
+
+.login-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.brand-badge {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 12px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--bg-black);
+    background: linear-gradient(135deg, var(--accent-yellow), var(--accent-red));
+}
+
+.login-header h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.login-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e4e4e7;
+}
+
+.password-box {
+    display: flex;
+    gap: 8px;
+}
+
+.password-box input {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border-color);
+    background: #15151a;
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+}
+
+.password-box input:focus {
+    border-color: var(--accent-yellow);
+}
+
+.toggle-pass {
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border-color);
+    background: #1a1a21;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-pass:hover {
+    border-color: var(--accent-yellow);
+}
+
+.login-message {
+    font-size: 13px;
+    color: #f87171;
+    min-height: 18px;
+}
+
+.login-message.success {
+    color: #4ade80;
+}
+
+.submit-btn {
+    padding: 12px 18px;
+    border-radius: 11px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-yellow), var(--accent-red));
+    color: var(--bg-black);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.06);
+}

@@ -1,0 +1,699 @@
+// Parolsiz to'g'ridan-to'g'ri ish stoliga kirishni bloklash
+const AUTH_SESSION_KEY = 'slayer_desktop_auth';
+if (sessionStorage.getItem(AUTH_SESSION_KEY) !== 'granted') {
+    window.location.replace('login.html');
+}
+
+const deskLayout = document.getElementById('deskLayout');
+const sideLinks = document.querySelectorAll('.side-link, .settings-btn');
+const viewPanels = document.querySelectorAll('.view-panel');
+const viewTitle = document.getElementById('viewTitle');
+const viewSub = document.getElementById('viewSub');
+
+const sidebar = document.getElementById('sidebar');
+const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+const viewMeta = {
+    home: { title: 'Bosh sahifa', sub: 'SlayerTeams ish stoli markazi' },
+    tools: { title: 'Minecraft Tools', sub: '150 ta karta, generatorlar va metodlar' },
+    chat: { title: 'Chat', sub: 'Jamoa tezkor muloqoti' },
+    support: { title: 'Support', sub: 'Yordam va buyurtma murojaatlari' },
+    plugins: { title: 'Pluginlar', sub: 'Paper / Spigot loyihalari' },
+    packs: { title: 'Sborkalar', sub: 'Tayyor Minecraft server paketlari' },
+    videos: { title: 'AI Videolar', sub: 'Admin YouTube video boshqaruvi' },
+    logs: { title: 'Konsol va Loglar', sub: 'Tizim xabarlari va eslatmalar' },
+    settings: { title: 'Sozlamalar', sub: 'Sessiya va ish stoli sozlamalari' }
+};
+
+function switchView(viewName) {
+    if (!viewName) return;
+
+    document.querySelectorAll('.side-link').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+
+    viewPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `view-${viewName}`);
+    });
+
+    const meta = viewMeta[viewName] || viewMeta.home;
+    viewTitle.textContent = meta.title;
+    viewSub.textContent = meta.sub;
+
+    if (window.innerWidth <= 960) {
+        closeMobileSidebar();
+    }
+}
+
+sideLinks.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        switchView(btn.dataset.view);
+    });
+});
+
+function closeMobileSidebar() {
+    sidebar.classList.remove('open');
+    sidebarBackdrop.classList.remove('open');
+}
+
+toggleSidebarBtn.addEventListener('click', () => {
+    if (window.innerWidth <= 960) {
+        const isOpen = sidebar.classList.toggle('open');
+        sidebarBackdrop.classList.toggle('open', isOpen);
+    } else {
+        deskLayout.classList.toggle('sidebar-collapsed');
+    }
+});
+
+closeSidebarBtn.addEventListener('click', () => {
+    if (window.innerWidth <= 960) {
+        closeMobileSidebar();
+    } else {
+        deskLayout.classList.add('sidebar-collapsed');
+    }
+});
+
+sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+// Vazifalar
+const taskForm = document.getElementById('taskForm');
+const taskInput = document.getElementById('taskInput');
+const taskList = document.getElementById('taskList');
+
+taskForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = taskInput.value.trim();
+    if (!text) return;
+
+    const li = document.createElement('li');
+    li.className = 'task-item';
+
+    const span = document.createElement('span');
+    span.textContent = text;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-btn';
+    removeBtn.setAttribute('aria-label', 'Vazifani o‘chirish');
+    removeBtn.textContent = '×';
+
+    li.appendChild(span);
+    li.appendChild(removeBtn);
+    taskList.prepend(li);
+
+    taskInput.value = '';
+    taskInput.focus();
+});
+
+taskList.addEventListener('click', (event) => {
+    if (event.target.classList.contains('remove-btn')) {
+        const item = event.target.closest('.task-item');
+        if (item) item.remove();
+    }
+});
+
+// Chat
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatBox = document.getElementById('chatBox');
+
+chatForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    div.innerHTML = '<strong>Siz:</strong> ';
+    div.appendChild(document.createTextNode(msg));
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    chatInput.value = '';
+    chatInput.focus();
+});
+
+// Support
+const supportForm = document.getElementById('supportForm');
+const supportTopic = document.getElementById('supportTopic');
+const supportText = document.getElementById('supportText');
+const supportStatus = document.getElementById('supportStatus');
+
+supportForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    supportStatus.textContent = `"${supportTopic.value.trim()}" mavzusidagi murojaat qabul qilindi.`;
+    supportForm.reset();
+});
+
+// Sessiyani yakunlash
+const lockDesktopBtn = document.getElementById('lockDesktopBtn');
+lockDesktopBtn.addEventListener('click', () => {
+    sessionStorage.removeItem(AUTH_SESSION_KEY);
+    window.location.replace('login.html');
+});
+
+// Private qismdan YouTube videolarini boshqarish
+const SHARED_VIDEO_KEY = 'slayerteams_yt_videos_v1';
+const fallbackVideos = [
+    {
+        id: 'dQw4w9WgXcQ',
+        title: 'SlayerTeams — 2027 Mavsum Treyleri',
+        category: 'AI Video',
+        desc: 'Jamoamizning yangi loyihalari, pluginlar va vizual uslubi taqdimoti.'
+    }
+];
+
+function parseYouTubeVideoId(rawUrl) {
+    try {
+        const url = new URL(rawUrl.trim());
+        const host = url.hostname.replace(/^www\./, '');
+
+        if (host === 'youtu.be') {
+            const id = url.pathname.split('/').filter(Boolean)[0];
+            return id && /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : null;
+        }
+
+        if (host === 'youtube.com' || host === 'm.youtube.com') {
+            if (url.pathname === '/watch') {
+                const v = url.searchParams.get('v');
+                return v && /^[A-Za-z0-9_-]{6,20}$/.test(v) ? v : null;
+            }
+            const parts = url.pathname.split('/').filter(Boolean);
+            if ((parts[0] === 'embed' || parts[0] === 'shorts' || parts[0] === 'live') && parts[1]) {
+                return /^[A-Za-z0-9_-]{6,20}$/.test(parts[1]) ? parts[1] : null;
+            }
+        }
+        return null;
+    } catch {
+        return null;
+    }
+}
+
+function getSharedVideos() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(SHARED_VIDEO_KEY) || 'null');
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch {
+        // ignore storage errors
+    }
+    return [...fallbackVideos];
+}
+
+function setSharedVideos(list) {
+    try {
+        localStorage.setItem(SHARED_VIDEO_KEY, JSON.stringify(list));
+    } catch {
+        // ignore storage errors
+    }
+}
+
+const adminVideoForm = document.getElementById('adminVideoForm');
+const adminVideoTitle = document.getElementById('adminVideoTitle');
+const adminVideoUrl = document.getElementById('adminVideoUrl');
+const adminVideoCat = document.getElementById('adminVideoCat');
+const adminVideoDesc = document.getElementById('adminVideoDesc');
+const adminVideoStatus = document.getElementById('adminVideoStatus');
+const adminVideoList = document.getElementById('adminVideoList');
+
+function renderAdminVideos() {
+    if (!adminVideoList) return;
+    const list = getSharedVideos();
+    adminVideoList.innerHTML = '';
+
+    list.forEach((vid, idx) => {
+        const row = document.createElement('div');
+        row.className = 'admin-video-row';
+
+        const meta = document.createElement('div');
+        meta.className = 'admin-video-meta';
+
+        const strong = document.createElement('strong');
+        strong.textContent = vid.title;
+
+        const span = document.createElement('span');
+        span.textContent = `${vid.category} • youtube.com/watch?v=${vid.id}`;
+
+        meta.appendChild(strong);
+        meta.appendChild(span);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'remove-btn';
+        delBtn.setAttribute('aria-label', 'Videoni o‘chirish');
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+            const updated = getSharedVideos();
+            if (updated.length <= 1) return;
+            updated.splice(idx, 1);
+            setSharedVideos(updated);
+            renderAdminVideos();
+        });
+
+        row.appendChild(meta);
+        if (list.length > 1) {
+            row.appendChild(delBtn);
+        }
+        adminVideoList.appendChild(row);
+    });
+}
+
+if (adminVideoForm) {
+    adminVideoForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const title = adminVideoTitle ? adminVideoTitle.value.trim() : '';
+        const url = adminVideoUrl ? adminVideoUrl.value.trim() : '';
+        const category = adminVideoCat ? adminVideoCat.value : 'AI Video';
+        const desc = adminVideoDesc && adminVideoDesc.value.trim()
+            ? adminVideoDesc.value.trim()
+            : 'SlayerTeams admin tomonidan qo‘shilgan YouTube video.';
+        const videoId = parseYouTubeVideoId(url);
+
+        if (!title || !videoId) {
+            if (adminVideoStatus) {
+                adminVideoStatus.style.color = '#f87171';
+                adminVideoStatus.textContent = 'To‘g‘ri YouTube havolasi (watch, youtu.be yoki shorts) kiriting.';
+            }
+            return;
+        }
+
+        const updated = [{ id: videoId, title, category, desc }, ...getSharedVideos()];
+        setSharedVideos(updated);
+        renderAdminVideos();
+        adminVideoForm.reset();
+
+        if (adminVideoStatus) {
+            adminVideoStatus.style.color = '#4ade80';
+            adminVideoStatus.textContent = `"${title}" videosi saqlandi va public Videolar bo‘limiga qo‘shildi.`;
+        }
+    });
+}
+
+renderAdminVideos();
+
+// 1. RGB Gradient Generator metodi
+function generateRgbGradient(text, startHex, endHex) {
+    const cleanText = text || 'SlayerTeams';
+    const parseHex = (h) => {
+        const n = parseInt(h.replace('#', ''), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    const toHex = (r, g, b) =>
+        '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+
+    const [r1, g1, b1] = parseHex(startHex);
+    const [r2, g2, b2] = parseHex(endHex);
+    const len = Math.max(1, cleanText.length - 1);
+
+    let hexResult = '';
+    for (let i = 0; i < cleanText.length; i++) {
+        const t = i / len;
+        const hex = toHex(r1 + (r2 - r1) * t, g1 + (g2 - g1) * t, b1 + (b2 - b1) * t);
+        const bukCode = '&' + hex.replace('#', '').split('').join('&');
+        hexResult += `${bukCode}${cleanText[i]}`;
+    }
+    return `MiniMessage:\n<gradient:${startHex}:${endHex}>${cleanText}</gradient>\n\nHex:\n${hexResult}`;
+}
+
+const rgbStartEl = document.getElementById('rgbStart');
+const rgbEndEl = document.getElementById('rgbEnd');
+const rgbTextEl = document.getElementById('rgbText');
+const runRgbBtn = document.getElementById('runRgbBtn');
+const rgbOutputEl = document.getElementById('rgbOutput');
+
+function syncRgbTool() {
+    if (!rgbOutputEl) return;
+    rgbOutputEl.textContent = generateRgbGradient(rgbTextEl.value, rgbStartEl.value, rgbEndEl.value);
+}
+if (runRgbBtn) {
+    runRgbBtn.addEventListener('click', syncRgbTool);
+    [rgbStartEl, rgbEndEl, rgbTextEl].forEach((el) => el && el.addEventListener('input', syncRgbTool));
+    syncRgbTool();
+}
+
+// 2. DeluxeMenus Menu Builder metodi
+function buildDeluxeMenuYaml(title, rows, cmd) {
+    const safeRows = Math.max(1, Math.min(6, Number(rows) || 3));
+    const size = safeRows * 9;
+    const cleanCmd = (cmd || 'menu').replace(/^\//, '').trim();
+    const centerSlot = Math.floor(size / 2);
+
+    return `menu_title: '${title.replace(/'/g, "''")}'
+size: ${size}
+open_command:
+  - ${cleanCmd}
+open_requirement:
+  requirements:
+    permission:
+      type: has permission
+      permission: slayerteams.menu.${cleanCmd}
+      deny_commands:
+        - '[message] &cBu menyuni ochishga ruxsat yoq!'
+items:
+  action_item:
+    material: DIAMOND_SWORD
+    slot: ${centerSlot}
+    display_name: '&e&l${title.replace(/'/g, "''")}'
+    lore:
+      - '&7Buyruq: &f/${cleanCmd}'
+      - '&aBosish uchun bosing!'
+    left_click_commands:
+      - '[player] ${cleanCmd}'
+      - '[close]'`;
+}
+
+const dmTitleEl = document.getElementById('dmTitle');
+const dmRowsEl = document.getElementById('dmRows');
+const dmCmdEl = document.getElementById('dmCmd');
+const runDmBtn = document.getElementById('runDmBtn');
+const dmOutputEl = document.getElementById('dmOutput');
+
+function syncDmTool() {
+    if (!dmOutputEl) return;
+    dmOutputEl.textContent = buildDeluxeMenuYaml(dmTitleEl.value, dmRowsEl.value, dmCmdEl.value);
+}
+if (runDmBtn) {
+    runDmBtn.addEventListener('click', syncDmTool);
+    syncDmTool();
+}
+
+// 3. Hologram Creator metodi
+function buildHologramCommands(name, linesRaw) {
+    const holoId = (name || 'slayer_holo').trim().replace(/\s+/g, '_').toLowerCase();
+    const lines = (linesRaw || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) lines.push('&eSlayerTeams Hologram');
+
+    const cmds = [`/dh create ${holoId} ${lines[0]}`];
+    for (let i = 1; i < lines.length; i++) {
+        cmds.push(`/dh addline ${holoId} ${lines[i]}`);
+    }
+    return cmds.join('\n');
+}
+
+const holoNameEl = document.getElementById('holoName');
+const holoLinesEl = document.getElementById('holoLines');
+const runHoloBtn = document.getElementById('runHoloBtn');
+const holoOutputEl = document.getElementById('holoOutput');
+
+function syncHoloTool() {
+    if (!holoOutputEl) return;
+    holoOutputEl.textContent = buildHologramCommands(holoNameEl.value, holoLinesEl.value);
+}
+if (runHoloBtn) {
+    runHoloBtn.addEventListener('click', syncHoloTool);
+    syncHoloTool();
+}
+
+// 4. MOTD Creator metodi
+function buildMotdConfig(line1, line2) {
+    const pad = (str, width = 44) => {
+        const clean = str.trim();
+        const spaces = Math.max(0, Math.floor((width - clean.length) / 2));
+        return ' '.repeat(spaces) + clean;
+    };
+    const l1 = pad(line1 || 'SLAYERTEAMS');
+    const l2 = pad(line2 || 'Minecraft Server');
+    return `motd=&6&l${l1}\\n&e${l2}`;
+}
+
+const motdLine1El = document.getElementById('motdLine1');
+const motdLine2El = document.getElementById('motdLine2');
+const runMotdBtn = document.getElementById('runMotdBtn');
+const motdOutputEl = document.getElementById('motdOutput');
+
+function syncMotdTool() {
+    if (!motdOutputEl) return;
+    motdOutputEl.textContent = buildMotdConfig(motdLine1El.value, motdLine2El.value);
+}
+if (runMotdBtn) {
+    runMotdBtn.addEventListener('click', syncMotdTool);
+    syncMotdTool();
+}
+
+// 5. SmallCaps & Bold Text Generator metodi
+const SMALLCAPS_MAP = {
+    a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ꜰ', g: 'ɢ', h: 'ʜ', i: 'ɪ',
+    j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ',
+    s: 'ꜱ', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ'
+};
+
+function transformStyledText(text, mode) {
+    const base = text || 'SlayerTeams';
+    const sc = base.toLowerCase().split('').map((ch) => SMALLCAPS_MAP[ch] || ch).join('');
+    if (mode === 'smallcaps') return sc;
+    if (mode === 'bold') return `&l${base}`;
+    return `&l${sc}`;
+}
+
+const styleInputEl = document.getElementById('styleInput');
+const styleModeEl = document.getElementById('styleMode');
+const runStyleBtn = document.getElementById('runStyleBtn');
+const styleOutputEl = document.getElementById('styleOutput');
+
+function syncStyleTool() {
+    if (!styleOutputEl) return;
+    styleOutputEl.textContent = transformStyledText(styleInputEl.value, styleModeEl.value);
+}
+if (runStyleBtn) {
+    runStyleBtn.addEventListener('click', syncStyleTool);
+    syncStyleTool();
+}
+
+// 6. YML Fixer & Muammoni topish metodi
+function fixAndDiagnoseYml(rawYml) {
+    const issues = [];
+    let fixed = rawYml || '';
+
+    if (/\t/.test(fixed)) {
+        issues.push('• TAB belgisi topildi -> 2 ta probelga almashtirildi.');
+        fixed = fixed.replace(/\t/g, '  ');
+    }
+    if (/,\]/.test(fixed)) {
+        issues.push('• Massiv oxirida ortiqcha vergul (,]) topildi -> tozalandi.');
+        fixed = fixed.replace(/,(\s*\])/g, '$1');
+    }
+    const lines = fixed.split('\n').map((line) => {
+        const singleQuotes = (line.match(/'/g) || []).length;
+        if (singleQuotes % 2 !== 0) {
+            issues.push(`• Yopilmagan bittalik qo‘shtirnoq (') qatorda aniqlandi: ${line.trim()}`);
+            return line + "'";
+        }
+        return line;
+    });
+    fixed = lines.join('\n');
+
+    if (!issues.length) {
+        issues.push('• Sintaksis xatosi topilmadi. YAML tuzilmasi toza.');
+    }
+
+    return `TOPILGAN MUAMMOLAR:\n${issues.join('\n')}\n\nTUZATILGAN YAML:\n${fixed}`;
+}
+
+const ymlInputEl = document.getElementById('ymlInput');
+const runYmlFixBtn = document.getElementById('runYmlFixBtn');
+const ymlOutputEl = document.getElementById('ymlOutput');
+
+function syncYmlTool() {
+    if (!ymlOutputEl) return;
+    ymlOutputEl.textContent = fixAndDiagnoseYml(ymlInputEl.value);
+}
+if (runYmlFixBtn) {
+    runYmlFixBtn.addEventListener('click', syncYmlTool);
+    syncYmlTool();
+}
+
+// 150 ta katta vazifali karta va metodlar generatori
+const CATEGORIES_150 = [
+    'Plugins & API',
+    'GUI & Menus',
+    'Performance & TPS',
+    'Permissions & Ranks',
+    'Economy & Crates',
+    'World & Regions',
+    'YAML & Config Fixer',
+    'Security & AntiCheat',
+    'Proxy & Network',
+    'Media, MOTD & Text'
+];
+
+const CORE_METHODS_POOL = [
+    {
+        name: 'buildCommandSkeleton',
+        title: 'Bukkit / Paper Command Executor',
+        desc: 'Sub-buyruqlar, permission va tab-completion bilan tayyor komanda sinfini yaratadi.',
+        run: (p) => `// Command: /${p || 'slayer'}\nif (!sender.hasPermission("slayer.${p || 'slayer'}.use")) return true;\nsender.sendMessage("§e[SlayerTeams] §f/${p || 'slayer'} bajarildi!");`
+    },
+    {
+        name: 'generateGuiTemplate',
+        title: 'Chest / Hopper GUI Builder',
+        desc: 'Slotlar, dekorativ panellar va klik hodisalari uchun menyu konfiguratsiyasini chiqaradi.',
+        run: (p) => `menu:\n  title: "&6${p || 'Slayer GUI'}"\n  rows: 4\n  fill_empty: BLACK_STAINED_GLASS_PANE\n  click_sound: UI_BUTTON_CLICK`
+    },
+    {
+        name: 'optimizeChunkAndTps',
+        title: 'TPS & Entity Tick Optimizer',
+        desc: 'Chunk yuklamasi, entity aktivatsiya masofasi va Paper/Purpur tavsiyalarini chiqaradi.',
+        run: (p) => `[TPS Audit :: ${p || 'survival'}]\n- simulation-distance: 6\n- view-distance: 8\n- hopper.ticks-per.transfer: 8\n- Tavsiya: /spark profiler --timeout 60`
+    },
+    {
+        name: 'buildLuckPermsTrack',
+        title: 'LuckPerms Rank & Track Generator',
+        desc: 'Guruhlar iyerarxiyasi, prefiks va promote/demote buyruqlarini tuzadi.',
+        run: (p) => `/lp creategroup ${p || 'vip'}\n/lp group ${p || 'vip'} meta setprefix 50 "&6[VIP] &f"\n/lp createtrack slayer_ranks\n/lp track slayer_ranks append default ${p || 'vip'}`
+    },
+    {
+        name: 'createCrateAndEconomyRule',
+        title: 'Keyslar & Iqtisodiyot Moduli',
+        desc: 'Kalit, mukofot ehtimolligi va balans o‘tkazish qoidalarini shakllantiradi.',
+        run: (p) => `crate_id: "${p || 'mythic_key'}"\nrewards:\n  - item: NETHERITE_INGOT, chance: 15%, amount: 2\n  - money: 5000, chance: 45%`
+    },
+    {
+        name: 'generateRegionGuardPlan',
+        title: 'WorldGuard / Spawn Himoya Rejasi',
+        desc: 'Hudud bayroqlari (flags), PvP va blok buzish cheklovlarini tayyorlaydi.',
+        run: (p) => `/rg define ${p || 'spawn_zone'}\n/rg flag ${p || 'spawn_zone'} pvp deny\n/rg flag ${p || 'spawn_zone'} block-break deny\n/rg flag ${p || 'spawn_zone'} mob-spawning deny`
+    },
+    {
+        name: 'scanConfigConflicts',
+        title: 'Config & Plugin Conflict Scanner',
+        desc: 'Takrorlangan buyruqlar, portlar va YAML kalit xatolarini tekshirish rejasi.',
+        run: (p) => `[Diagnostika :: ${p || 'plugins'}]\n1. plugins/ tekshirilmoqda...\n2. Takroriy /spawn yoki /home buyruqlarini qidiring\n3. latest.log ichida Caused by: satrlarini tekshiring`
+    },
+    {
+        name: 'hardenServerSecurity',
+        title: 'Server Xavfsizlik & Anti-Exploit',
+        desc: 'NBT crash, rcon/port himoyasi va OP nazorati uchun tekshiruv ro‘yxati.',
+        run: (p) => `[Security Check :: ${p || 'core'}]\n- enforce-secure-profile: true\n- OP ro‘yxatini tekshiring (/op list)\n- Noma’lum .jar fayllarni o‘chiring`
+    },
+    {
+        name: 'configureProxyRoute',
+        title: 'Velocity / BungeeCord Server Marshruti',
+        desc: 'Backend serverlar o‘rtasida yo‘naltirish va onlayn balansi sozlamasi.',
+        run: (p) => `[Proxy Route -> ${p || 'lobby'}]\ntarget_server: ${p || 'lobby'}\nfallback_server: fallback\nplayer_info_forwarding: MODERN`
+    },
+    {
+        name: 'formatBroadcastBanner',
+        title: 'ActionBar / BossBar / Title Generator',
+        desc: 'E’lonlar uchun ActionBar, Title va BossBar formatini yaratadi.',
+        run: (p) => `actionbar: "&e&lSLAYERTEAMS &8» &f${p || 'Yangi event boshlandi!'}"\ntitle:\n  fade_in: 10\n  stay: 60\n  fade_out: 20`
+    }
+];
+
+function numLabelText(n) {
+    return `#${String(n).padStart(3, '0')}`;
+}
+
+const CARDS_150 = Array.from({ length: 150 }, (_, index) => {
+    const num = index + 1;
+    const cat = CATEGORIES_150[index % CATEGORIES_150.length];
+    const base = CORE_METHODS_POOL[index % CORE_METHODS_POOL.length];
+    const methodName = `${base.name}_${String(num).padStart(3, '0')}`;
+    const title = `${base.title} #${num}`;
+    const desc = `${cat}: ${base.desc}`;
+
+    return {
+        id: num,
+        numLabel: numLabelText(num),
+        cat,
+        title,
+        desc,
+        methodName,
+        run: (param) => `// [${numLabelText(num)} • ${cat}]\n// Metod: ${methodName}(param = "${param || 'default'}")\n${base.run(param)}`
+    };
+});
+
+const cards150Grid = document.getElementById('cards150Grid');
+const toolSearchInput = document.getElementById('toolSearchInput');
+const toolCategoryFilter = document.getElementById('toolCategoryFilter');
+const toolsCounter = document.getElementById('toolsCounter');
+
+const runnerCatEl = document.getElementById('runnerCat');
+const runnerTitleEl = document.getElementById('runnerTitle');
+const runnerMethodNameEl = document.getElementById('runnerMethodName');
+const runnerDescEl = document.getElementById('runnerDesc');
+const runnerParamInputEl = document.getElementById('runnerParamInput');
+const executeRunnerBtn = document.getElementById('executeRunnerBtn');
+const copyRunnerBtn = document.getElementById('copyRunnerBtn');
+const runnerOutputEl = document.getElementById('runnerOutput');
+
+let selectedCardObj = CARDS_150[0];
+
+function selectAndRunCard(card) {
+    selectedCardObj = card;
+    if (runnerCatEl) runnerCatEl.textContent = `${card.numLabel} • ${card.cat}`;
+    if (runnerTitleEl) runnerTitleEl.textContent = card.title;
+    if (runnerMethodNameEl) runnerMethodNameEl.textContent = `method: ${card.methodName}()`;
+    if (runnerDescEl) runnerDescEl.textContent = card.desc;
+    if (runnerOutputEl) {
+        const paramVal = runnerParamInputEl ? runnerParamInputEl.value.trim() : '';
+        runnerOutputEl.textContent = card.run(paramVal);
+    }
+    render150Cards();
+}
+
+function render150Cards() {
+    if (!cards150Grid) return;
+    const query = (toolSearchInput ? toolSearchInput.value : '').trim().toLowerCase();
+    const catFilter = toolCategoryFilter ? toolCategoryFilter.value : 'ALL';
+
+    const filtered = CARDS_150.filter((c) => {
+        const matchesCat = catFilter === 'ALL' || c.cat === catFilter;
+        const matchesQuery =
+            !query ||
+            c.title.toLowerCase().includes(query) ||
+            c.desc.toLowerCase().includes(query) ||
+            c.methodName.toLowerCase().includes(query) ||
+            c.numLabel.includes(query);
+        return matchesCat && matchesQuery;
+    });
+
+    if (toolsCounter) {
+        toolsCounter.textContent = `${filtered.length} / 150 karta`;
+    }
+
+    cards150Grid.innerHTML = '';
+    filtered.forEach((card) => {
+        const div = document.createElement('article');
+        div.className = `mc-tool-card${selectedCardObj && selectedCardObj.id === card.id ? ' selected' : ''}`;
+        div.innerHTML = `
+            <div class="mc-card-top">
+                <span class="mc-card-num">${card.numLabel}</span>
+                <span class="mc-card-cat">${card.cat}</span>
+            </div>
+            <h5>${card.title}</h5>
+            <p>${card.desc}</p>
+            <div class="mc-method-badge">fn ${card.methodName}()</div>
+        `;
+        div.addEventListener('click', () => selectAndRunCard(card));
+        cards150Grid.appendChild(div);
+    });
+}
+
+if (toolSearchInput) toolSearchInput.addEventListener('input', render150Cards);
+if (toolCategoryFilter) toolCategoryFilter.addEventListener('change', render150Cards);
+
+if (executeRunnerBtn) {
+    executeRunnerBtn.addEventListener('click', () => {
+        if (!selectedCardObj || !runnerOutputEl) return;
+        const paramVal = runnerParamInputEl ? runnerParamInputEl.value.trim() : '';
+        runnerOutputEl.textContent = selectedCardObj.run(paramVal);
+    });
+}
+
+if (copyRunnerBtn && runnerOutputEl) {
+    copyRunnerBtn.addEventListener('click', () => {
+        const text = runnerOutputEl.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+        }
+        copyRunnerBtn.textContent = 'Nusxalandi';
+        setTimeout(() => {
+            copyRunnerBtn.textContent = 'Natijani nusxalash';
+        }, 1200);
+    });
+}
+
+if (cards150Grid) {
+    selectAndRunCard(CARDS_150[0]);
+}

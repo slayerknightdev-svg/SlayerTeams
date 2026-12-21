@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlayerTeams — Ish stoliga kirish</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <a href="index.html" class="back-link">← Bosh sahifaga qaytish</a>
+
+        <div class="login-card">
+            <div class="login-header">
+                <div class="brand-badge">S</div>
+                <h1>Ish stoliga kirish</h1>
+                <p>SlayerTeams ish stoliga kirish uchun parolni kiriting</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <label for="password">Parol</label>
+                    <div class="password-box">
+                        <input type="password" id="password" placeholder="Parolni kiriting..." required>
+                        <button type="button" id="togglePass" class="toggle-pass" aria-label="Parolni ko‘rsatish">Ko‘rish</button>
+                    </div>
+                </div>
+
+                <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+                <button type="submit" class="submit-btn">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
