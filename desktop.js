@@ -313,8 +313,7 @@ async function startMeeting({ video, screen = false }) {
     }
 }
 
-document.getElementById('startVoiceCall')?.addEventListener('click', () => startMeeting({ video: false }));
-document.getElementById('startVideoCall')?.addEventListener('click', () => startMeeting({ video: true }));
+document.getElementById('startMeetingCall')?.addEventListener('click', () => startMeeting({ video: true }));
 document.getElementById('shareScreen')?.addEventListener('click', () => startMeeting({ video: true, screen: true }));
 
 toggleMic?.addEventListener('click', () => {

@@ -2173,3 +2173,234 @@ body {
         grid-template-columns: 62px minmax(0, 1fr);
     }
 }
+
+/* Refined chat workspace */
+#view-chat {
+    padding: 0;
+}
+
+#view-chat .team-chat {
+    height: calc(100vh - 116px);
+    min-height: 560px;
+    grid-template-columns: 278px minmax(0, 1fr);
+    border: 1px solid #282d38;
+    border-radius: 14px;
+    background: #0f1218;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+}
+
+#view-chat .chat-channels {
+    background: #151923;
+    border-right: 1px solid #292e3a;
+    padding: 12px 8px;
+}
+
+#view-chat .chat-channels-head {
+    margin: 0 4px 10px;
+}
+
+#view-chat .chat-search-wrap input {
+    height: 34px;
+    background: #202632;
+    border: 1px solid #2c3341;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+#view-chat .chat-new-btn {
+    border-radius: 9px;
+    background: #202632;
+    border: 1px solid #2c3341;
+}
+
+#view-chat .chat-channel {
+    min-height: 68px;
+    grid-template-columns: 46px minmax(0, 1fr);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+#view-chat .chat-channel.active,
+#view-chat .chat-channel:hover {
+    background: #242e45;
+}
+
+#view-chat .chat-list-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #5b67d8;
+}
+
+#view-chat .chat-list-copy strong {
+    font-size: 13px;
+}
+
+#view-chat .chat-list-copy small {
+    margin-top: 3px;
+    color: #929ba9;
+}
+
+#view-chat .chat-main {
+    grid-template-rows: 64px auto minmax(0, 1fr) auto;
+    background: #10141d;
+}
+
+#view-chat .chat-header {
+    height: 64px;
+    background: #151923;
+    border-bottom: 1px solid #292e3a;
+    padding: 0 16px;
+}
+
+#view-chat .chat-peer .chat-list-avatar {
+    width: 38px;
+    height: 38px;
+}
+
+#view-chat .chat-peer div strong {
+    font-size: 14px;
+}
+
+#view-chat .chat-peer div small {
+    color: #8992a2;
+    font-size: 11px;
+}
+
+#view-chat .chat-call-actions {
+    gap: 3px;
+}
+
+#view-chat .meeting-call-button {
+    width: auto !important;
+    height: 36px !important;
+    border-radius: 9px !important;
+    background: #5b67d8 !important;
+    color: #fff !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    font-weight: 700;
+}
+
+#view-chat .meeting-call-button:hover {
+    background: #6974df !important;
+}
+
+#view-chat .chat-call-actions > button {
+    width: 36px;
+    height: 36px;
+    color: #919aaa;
+}
+
+#view-chat .chat-call-actions > button:nth-child(1),
+#view-chat .chat-call-actions > button:nth-child(2),
+#view-chat .chat-call-actions > button:nth-child(3) {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+}
+
+#view-chat .chat-call-actions > button:hover {
+    background: #252b37;
+    color: #fff;
+}
+
+#view-chat .chat-box {
+    min-height: 0;
+    background: #10141d;
+    background-image:
+        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
+    background-size: 28px 28px;
+    padding: 24px 30px 18px;
+}
+
+#view-chat .chat-day {
+    margin: 0 0 18px;
+    color: #7f8796;
+}
+
+#view-chat .chat-empty-state {
+    min-height: calc(100% - 30px);
+    color: #b8bfca;
+}
+
+#view-chat .chat-empty-state strong {
+    font-size: 14px;
+}
+
+#view-chat .chat-empty-state span {
+    color: #737d8d;
+}
+
+#view-chat .chat-composer {
+    width: auto;
+    min-height: 48px;
+    margin: 8px 14px 12px;
+    border: 1px solid #343947;
+    border-radius: 12px;
+    background: #171b24;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+
+#view-chat .chat-composer textarea {
+    padding-top: 8px;
+    color: #f2f4f8;
+}
+
+#view-chat .chat-send {
+    border-radius: 9px;
+    background: #5b67d8;
+}
+
+#view-chat .meeting-stage {
+    border-bottom: 1px solid #292e3a;
+}
+
+@media (max-width: 960px) {
+    #view-chat .team-chat {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    #view-chat .team-chat {
+        height: calc(100vh - 104px);
+        min-height: 500px;
+        grid-template-columns: 62px minmax(0, 1fr);
+    }
+
+    #view-chat .chat-channels {
+        padding: 8px 5px;
+    }
+
+    #view-chat .chat-channels-head {
+        grid-template-columns: 36px;
+        justify-content: center;
+    }
+
+    #view-chat .chat-search-wrap {
+        display: none;
+    }
+
+    #view-chat .chat-channel {
+        grid-template-columns: 46px;
+        justify-content: center;
+    }
+
+    #view-chat .chat-list-copy {
+        display: none;
+    }
+
+    #view-chat .chat-box {
+        padding: 18px 12px 12px;
+    }
+
+    #view-chat .chat-peer .chat-list-avatar {
+        display: none;
+    }
+
+    #view-chat .chat-call-actions > button:nth-child(4) {
+        display: none;
+    }
+}
