@@ -93,6 +93,10 @@ sideLinks.forEach((btn) => {
     });
 });
 
+document.querySelectorAll('.mini-navbar [data-view]').forEach((button) => {
+    button.addEventListener('click', () => switchView(button.dataset.view));
+});
+
 function closeMobileSidebar() {
     sidebar.classList.remove('open');
     sidebarBackdrop.classList.remove('open');
@@ -358,6 +362,7 @@ async function uploadServerFile(kind, inputId, statusId) {
         if (!response.ok) throw new Error(result.error || 'Yuklash xatosi.');
         status.textContent = `${result.name} serverga yuklandi.`;
         input.value = '';
+        refreshFileLibrary(kind);
     } catch (error) {
         status.textContent = error.message || 'Server bilan aloqa yo‘q.';
     }
@@ -370,6 +375,43 @@ document.getElementById('pluginUploadBtn')?.addEventListener('click', () => {
 document.getElementById('packUploadBtn')?.addEventListener('click', () => {
     uploadServerFile('pack', 'packUploadInput', 'packUploadStatus');
 });
+
+async function refreshFileLibrary(kind) {
+    const library = document.getElementById(`${kind}Library`);
+    if (!library) return;
+    library.querySelectorAll('.file-library-item').forEach((item) => item.remove());
+    try {
+        const response = await fetch(`http://localhost:4000/api/uploads/${kind}`);
+        const files = await response.json();
+        if (!response.ok) throw new Error('Fayllar ro‘yxatini olishda xato.');
+        if (!files.length) {
+            const empty = document.createElement('div');
+            empty.className = 'file-library-item';
+            empty.textContent = 'Hozircha yuklangan fayl yo‘q.';
+            library.appendChild(empty);
+            return;
+        }
+        files.forEach((file) => {
+            const item = document.createElement('div');
+            item.className = 'file-library-item';
+            const name = file.filename.replace(/^\d+-/, '');
+            item.innerHTML = `<span></span><a target="_blank" rel="noopener">Yuklab olish</a>`;
+            item.querySelector('span').textContent = name;
+            item.querySelector('a').href = `http://localhost:4000${file.url}`;
+            library.appendChild(item);
+        });
+    } catch (error) {
+        const failed = document.createElement('div');
+        failed.className = 'file-library-item';
+        failed.textContent = error.message || 'Server bilan aloqa yo‘q.';
+        library.appendChild(failed);
+    }
+}
+
+document.getElementById('pluginLibraryRefresh')?.addEventListener('click', () => refreshFileLibrary('plugin'));
+document.getElementById('packLibraryRefresh')?.addEventListener('click', () => refreshFileLibrary('pack'));
+refreshFileLibrary('plugin');
+refreshFileLibrary('pack');
 
 // Support
 const supportForm = document.getElementById('supportForm');

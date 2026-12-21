@@ -105,6 +105,17 @@ app.post('/api/uploads/pack', upload.single('pack'), (req, res) => {
   res.status(201).json({ kind: 'pack', name: req.file.originalname, url: `/uploads/packs/${req.file.filename}` });
 });
 
+app.get('/api/uploads/:kind', async (req, res) => {
+  const kind = req.params.kind === 'pack' ? 'packs' : req.params.kind === 'plugin' ? 'plugins' : null;
+  if (!kind) return res.status(400).json({ error: 'Noto‘g‘ri fayl toifasi.' });
+  const { readdir } = await import('node:fs/promises');
+  const files = await readdir(path.join(uploadDir, kind));
+  res.json(files.map((filename) => ({
+    filename,
+    url: `/uploads/${kind}/${encodeURIComponent(filename)}`
+  })));
+});
+
 app.use((error, _req, res, _next) => {
   console.error(error);
   res.status(500).json({ error: 'Serverda kutilmagan xatolik.' });
