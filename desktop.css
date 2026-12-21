@@ -694,6 +694,10 @@ body {
     background: #090a0d;
 }
 
+.meeting-stage[hidden] {
+    display: none;
+}
+
 .meeting-stage video {
     width: 100%;
     height: 100%;

@@ -240,17 +240,42 @@ async function startMeeting({ video, screen = false }) {
     meetingStatus.textContent = 'Ruxsat so‘ralmoqda...';
     try {
         if (screen) {
-            screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+            if (!window.isSecureContext) {
+                throw new Error('HTTPS yoki localhost kerak.');
+            }
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+                throw new Error('Bu brauzer ekran ulashishni qo‘llamaydi.');
+            }
+            screenStream = await navigator.mediaDevices.getDisplayMedia({
+                video: { frameRate: { ideal: 30, max: 60 } },
+                audio: false
+            });
             localVideo.srcObject = screenStream;
             meetingStatus.textContent = 'Ekran ulashilmoqda';
+            screenStream.getVideoTracks()[0]?.addEventListener('ended', () => {
+                meetingStatus.textContent = 'Ekran ulashish to‘xtatildi';
+            });
         } else {
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                throw new Error('Bu brauzer kamera/mikrofonni qo‘llamaydi.');
+            }
             mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video });
             localVideo.srcObject = mediaStream;
             meetingStatus.textContent = video ? 'Video qo‘ng‘iroq faol' : 'Ovozli qo‘ng‘iroq faol';
         }
-    } catch {
-        meetingStatus.textContent = 'Media ruxsati berilmadi';
-        meetingStage.hidden = true;
+    } catch (error) {
+        const denied = error?.name === 'NotAllowedError';
+        const cancelled = error?.name === 'NotFoundError' || error?.name === 'AbortError';
+        meetingStatus.textContent = denied
+            ? 'Ekran/kamera ruxsati berilmadi.'
+            : cancelled
+                ? 'Ekran tanlash bekor qilindi.'
+                : (error?.message || 'Media ulanmadi.');
+        setTimeout(() => {
+            if (meetingStatus.textContent.includes('Media') || meetingStatus.textContent.includes('ruxsati') || meetingStatus.textContent.includes('kerak') || meetingStatus.textContent.includes('qo‘llamaydi') || meetingStatus.textContent.includes('bekor')) {
+                meetingStage.hidden = true;
+            }
+        }, 2200);
     }
 }
 
