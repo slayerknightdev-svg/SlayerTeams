@@ -1522,3 +1522,198 @@ body.tool-menu-active {
         align-items: flex-start;
     }
 }
+
+/* Final desktop polish */
+:root {
+    --desk-accent: #facc15;
+    --desk-blue: #168acd;
+}
+
+.desk-layout {
+    background:
+        radial-gradient(circle at 82% 8%, rgba(250, 204, 21, 0.055), transparent 24%),
+        #07070a;
+}
+
+.desk-content {
+    background: rgba(255,255,255,0.008);
+}
+
+.desk-header,
+.desk-welcome,
+.panel-box,
+.stat-card {
+    border-color: rgba(255,255,255,0.11);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+}
+
+.desk-main {
+    max-width: 1240px;
+}
+
+.side-link {
+    min-height: 42px;
+}
+
+.team-chat {
+    height: min(720px, calc(100vh - 168px));
+    min-height: 540px;
+    grid-template-columns: 270px minmax(0, 1fr);
+    border-color: #2a3441;
+    border-radius: 14px;
+}
+
+.chat-main {
+    grid-template-rows: 68px auto minmax(0, 1fr) auto;
+}
+
+.meeting-stage {
+    height: 300px;
+    min-height: 300px;
+    border-bottom: 1px solid #273240;
+}
+
+.meeting-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    height: 100%;
+    padding: 8px 8px 52px;
+}
+
+.meeting-peer.featured {
+    grid-row: auto;
+}
+
+.meeting-stage[data-mode="voice"] .meeting-grid {
+    background: radial-gradient(circle, rgba(22,138,205,.24), transparent 42%), #111722;
+}
+
+.meeting-stage[data-mode="voice"] video {
+    display: none;
+}
+
+.meeting-stage[data-mode="voice"] .meeting-peer::before {
+    content: "S";
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #168acd;
+    font-size: 31px;
+    font-weight: 800;
+    box-shadow: 0 0 0 12px rgba(22,138,205,.12);
+}
+
+.meeting-status {
+    top: 12px;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 24px);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.meeting-controls {
+    z-index: 4;
+    bottom: 10px;
+}
+
+.meeting-controls button {
+    min-width: 58px;
+}
+
+.meeting-controls .hangup {
+    background: #d84a53;
+    border-color: #d84a53;
+}
+
+.chat-box {
+    min-height: 0;
+}
+
+.chat-composer {
+    align-self: end;
+}
+
+@media (max-width: 960px) {
+    .desk-main {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .team-chat {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .team-chat {
+        height: calc(100vh - 118px);
+        min-height: 500px;
+        grid-template-columns: 64px minmax(0, 1fr);
+        border-radius: 10px;
+    }
+
+    .chat-channels {
+        overflow: hidden;
+    }
+
+    .chat-channels-head {
+        grid-template-columns: 38px;
+        justify-content: center;
+    }
+
+    .chat-search-wrap {
+        display: none;
+    }
+
+    .chat-channel {
+        grid-template-columns: 48px;
+        justify-content: center;
+        padding: 7px;
+    }
+
+    .chat-channel .chat-list-copy,
+    .chat-channel time {
+        display: none;
+    }
+
+    .chat-header {
+        padding: 0 10px;
+    }
+
+    .chat-peer .chat-list-avatar {
+        display: none;
+    }
+
+    .chat-call-actions {
+        gap: 1px;
+    }
+
+    .chat-call-actions > button {
+        width: 31px;
+    }
+
+    .meeting-stage {
+        height: 250px;
+        min-height: 250px;
+    }
+
+    .meeting-controls button {
+        min-width: 48px;
+        padding: 7px 8px;
+    }
+
+    .chat-box {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .chat-bubble {
+        max-width: 86%;
+    }
+}

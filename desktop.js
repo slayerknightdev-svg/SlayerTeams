@@ -267,6 +267,7 @@ chatForm.addEventListener('submit', (event) => {
 
 async function startMeeting({ video, screen = false }) {
     meetingStage.hidden = false;
+    meetingStage.dataset.mode = screen ? 'screen' : (video ? 'video' : 'voice');
     meetingStatus.textContent = 'Ruxsat so‘ralmoqda...';
     try {
         if (screen) {
@@ -284,6 +285,7 @@ async function startMeeting({ video, screen = false }) {
             meetingStatus.textContent = 'Ekran ulashilmoqda';
             screenStream.getVideoTracks()[0]?.addEventListener('ended', () => {
                 meetingStatus.textContent = 'Ekran ulashish to‘xtatildi';
+                meetingStage.dataset.mode = 'screen-ended';
             });
         } else {
             if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
@@ -291,6 +293,7 @@ async function startMeeting({ video, screen = false }) {
             }
             mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video });
             localVideo.srcObject = mediaStream;
+            await localVideo.play().catch(() => {});
             meetingStatus.textContent = video ? 'Video qo‘ng‘iroq faol' : 'Ovozli qo‘ng‘iroq faol';
         }
     } catch (error) {
