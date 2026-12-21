@@ -2183,15 +2183,26 @@ body {
     height: calc(100vh - 116px);
     min-height: 560px;
     grid-template-columns: 278px minmax(0, 1fr);
+    gap: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#view-chat .chat-panel {
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
     border: 1px solid #282d38;
     border-radius: 14px;
-    background: #0f1218;
+    background: #151923;
     box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
 }
 
 #view-chat .chat-channels {
     background: #151923;
-    border-right: 1px solid #292e3a;
+    border-right: 1px solid #282d38;
     padding: 12px 8px;
 }
 
@@ -2205,12 +2216,44 @@ body {
     border: 1px solid #2c3341;
     border-radius: 9px;
     font-size: 12px;
+    padding-left: 34px;
+}
+
+#view-chat .chat-search-wrap {
+    position: relative;
+}
+
+#view-chat .chat-search-wrap svg {
+    position: absolute;
+    left: 11px;
+    top: 9px;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #8992a2;
+    stroke-width: 1.8;
 }
 
 #view-chat .chat-new-btn {
     border-radius: 9px;
     background: #202632;
     border: 1px solid #2c3341;
+    display: grid;
+    place-items: center;
+}
+
+#view-chat .chat-new-btn svg,
+#view-chat .chat-tool svg,
+#view-chat .meeting-call-button svg,
+#view-chat .chat-send svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 #view-chat .chat-channel {
@@ -2285,6 +2328,15 @@ body {
     overflow: hidden !important;
     line-height: 36px;
     text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+#view-chat .meeting-call-button svg {
+    width: 16px;
+    height: 16px;
 }
 
 #view-chat .meeting-call-button:hover {
@@ -2378,6 +2430,14 @@ body {
 #view-chat .chat-send {
     border-radius: 9px;
     background: #5b67d8;
+    display: grid;
+    place-items: center;
+}
+
+#view-chat .chat-tool {
+    display: grid;
+    place-items: center;
+    color: #9aa3b2;
 }
 
 #view-chat .meeting-stage {

@@ -181,12 +181,15 @@
 
                 <section class="view-panel" id="view-chat">
                     <div class="team-chat">
-                        <aside class="chat-channels">
+                        <aside class="chat-channels chat-panel">
                             <div class="chat-channels-head">
                                 <div class="chat-search-wrap">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
                                     <input type="search" id="chatSearch" placeholder="Chatlarni qidirish">
                                 </div>
-                                <button type="button" class="chat-new-btn" aria-label="Yangi chat">✎</button>
+                                <button type="button" class="chat-new-btn" aria-label="Yangi chat">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+                                </button>
                             </div>
                             <nav>
                                 <button type="button" class="chat-channel active" data-channel="umumiy">
@@ -195,11 +198,14 @@
                                 </button>
                             </nav>
                         </aside>
-                        <div class="chat-main">
+                        <div class="chat-main chat-panel">
                             <header class="chat-header">
                                 <div class="chat-peer"><span class="chat-list-avatar blue">ST</span><div><strong id="chatChannelTitle">Slayer Teams</strong><small>Jamoa chat</small></div></div>
                                 <div class="chat-call-actions">
-                                    <button type="button" id="startMeetingCall" class="meeting-call-button" title="Qo‘ng‘iroqni boshlash" aria-label="Qo‘ng‘iroqni boshlash">☎ Video qo‘ng‘iroq</button>
+                                    <button type="button" id="startMeetingCall" class="meeting-call-button" title="Qo‘ng‘iroqni boshlash" aria-label="Qo‘ng‘iroqni boshlash">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l5-3v10l-5-3Z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
+                                        Video qo‘ng‘iroq
+                                    </button>
                                 </div>
                             </header>
                             <div class="meeting-stage" id="meetingStage" hidden>
@@ -222,11 +228,17 @@
                                 </div>
                             </div>
                             <form id="chatForm" class="chat-composer">
-                                <button type="button" class="chat-tool" id="chatAttachBtn" aria-label="Fayl biriktirish">＋</button>
+                                <button type="button" class="chat-tool" id="chatAttachBtn" aria-label="Fayl biriktirish">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.6-8.9 8.9a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7l-9.6 9.6a2 2 0 1 1-2.8-2.8l8.9-8.9"/></svg>
+                                </button>
                                 <input type="file" id="chatFileInput" hidden>
                                 <textarea id="chatInput" rows="1" placeholder="Xabar yozing..." aria-label="Xabar matni"></textarea>
-                                <button type="button" class="chat-tool" aria-label="Emoji">☺</button>
-                                <button type="submit" class="chat-send" aria-label="Yuborish">➤</button>
+                                <button type="button" class="chat-tool" aria-label="Emoji">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                                </button>
+                                <button type="submit" class="chat-send" aria-label="Yuborish">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                </button>
                             </form>
                         </div>
                     </div>
