@@ -195,26 +195,11 @@
                                     <span class="chat-list-copy"><strong>Slayer Teams</strong><small>Yangi build tayyor...</small></span>
                                     <time>09:47</time>
                                 </button>
-                                <button type="button" class="chat-channel" data-channel="loyihalar">
-                                    <span class="chat-list-avatar violet">LP</span>
-                                    <span class="chat-list-copy"><strong>Loyihalar</strong><small>Spawn konfiguratsiyasi</small></span>
-                                    <time>Kecha</time>
-                                </button>
-                                <button type="button" class="chat-channel" data-channel="minecraft">
-                                    <span class="chat-list-avatar green">MC</span>
-                                    <span class="chat-list-copy"><strong>Minecraft</strong><small>TPS tekshiruvi</small></span>
-                                    <time>BT</time>
-                                </button>
-                                <button type="button" class="chat-channel" data-channel="support">
-                                    <span class="chat-list-avatar red">SUP</span>
-                                    <span class="chat-list-copy"><strong>Support</strong><small>Yangi murojaat</small></span>
-                                    <time>23:10</time>
-                                </button>
                             </nav>
                         </aside>
                         <div class="chat-main">
                             <header class="chat-header">
-                                <div class="chat-peer"><span class="chat-list-avatar blue">ST</span><div><strong id="chatChannelTitle">Slayer Teams</strong><small>16 ta a'zo • 3 ta onlayn</small></div></div>
+                                <div class="chat-peer"><span class="chat-list-avatar blue">ST</span><div><strong id="chatChannelTitle">Slayer Teams</strong><small>Jamoa chat • 3 ta a'zo</small></div></div>
                                 <div class="chat-call-actions">
                                     <button type="button" id="startVoiceCall" title="Ovozli qo‘ng‘iroq">☎</button>
                                     <button type="button" id="startVideoCall" title="Video qo‘ng‘iroq">▢</button>
@@ -249,7 +234,7 @@
                             <form id="chatForm" class="chat-composer">
                                 <button type="button" class="chat-tool" id="chatAttachBtn" aria-label="Fayl biriktirish">＋</button>
                                 <input type="file" id="chatFileInput" hidden>
-                                <input type="text" id="chatInput" placeholder="# umumiy kanaliga xabar yozing" autocomplete="off">
+                                <textarea id="chatInput" rows="1" placeholder="Xabar yozing..." aria-label="Xabar matni"></textarea>
                                 <button type="button" class="chat-tool" aria-label="Emoji">☺</button>
                                 <button type="submit" class="chat-send" aria-label="Yuborish">➤</button>
                             </form>

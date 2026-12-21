@@ -844,20 +844,30 @@ body {
     gap: 6px;
     margin: 8px 14px 10px;
     min-height: 48px;
-    border: 0;
-    border-radius: 12px;
+    border: 1px solid #303b49;
+    border-radius: 18px;
     background: #17212b;
-    padding: 5px;
+    padding: 5px 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
-.chat-composer input {
+.chat-composer textarea {
     width: 100%;
-    height: 36px;
+    max-height: 120px;
+    min-height: 36px;
+    resize: none;
     border: 0;
     outline: 0;
     background: transparent;
     color: white;
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    padding: 8px 10px 6px;
+    overflow-y: auto;
 }
+
+.chat-composer textarea::placeholder { color: #7f8b99; }
 
 .chat-tool,
 .chat-send {

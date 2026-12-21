@@ -237,6 +237,20 @@ chatSearch?.addEventListener('input', () => {
     });
 });
 
+function resizeChatInput() {
+    if (!chatInput) return;
+    chatInput.style.height = '36px';
+    chatInput.style.height = `${Math.min(chatInput.scrollHeight, 120)}px`;
+}
+
+chatInput?.addEventListener('input', resizeChatInput);
+chatInput?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        chatForm.requestSubmit();
+    }
+});
+
 chatForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const msg = chatInput.value.trim();
@@ -247,6 +261,7 @@ chatForm.addEventListener('submit', (event) => {
         desktopChatSocket.send(JSON.stringify({ type: 'chat', channel: activeChatChannel, message: msg, sender }));
     }
     chatInput.value = '';
+    resizeChatInput();
     chatInput.focus();
 });
 
