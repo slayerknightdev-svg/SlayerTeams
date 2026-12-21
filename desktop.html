@@ -159,92 +159,6 @@
                             <span class="tools-counter" id="toolsCounter">150 / 150 karta</span>
                         </div>
 
-                        <div class="featured-tools-grid">
-                            <article class="mini-card">
-                                <div class="card-top">
-                                    <h4>RGB Gradient Generator</h4>
-                                    <span class="mini-tag yellow">RGB / Hex</span>
-                                </div>
-                                <p>Boshlang‘ich va oxirgi rangdan MiniMessage / Hex gradient hosil qiladi.</p>
-                                <div class="inline-2">
-                                    <input type="color" id="rgbStart" value="#facc15" aria-label="Boshlang‘ich rang">
-                                    <input type="color" id="rgbEnd" value="#ef4444" aria-label="Oxirgi rang">
-                                </div>
-                                <input type="text" id="rgbText" value="SlayerTeams 2027" placeholder="Matn...">
-                                <button type="button" class="add-btn" id="runRgbBtn">RGB Metodini ishlatish</button>
-                                <pre class="tool-output" id="rgbOutput"></pre>
-                            </article>
-
-                            <article class="mini-card">
-                                <div class="card-top">
-                                    <h4>DeluxeMenus Menu Builder</h4>
-                                    <span class="mini-tag red">GUI YAML</span>
-                                </div>
-                                <p>Menyu nomi, qatorlar soni va buyruq asosida tayyor `DeluxeMenus` YAML kod yaratadi.</p>
-                                <input type="text" id="dmTitle" value="&6&lSlayer Menyusi" placeholder="Menyu sarlavhasi">
-                                <div class="inline-2">
-                                    <input type="number" id="dmRows" min="1" max="6" value="3" aria-label="Qatorlar soni">
-                                    <input type="text" id="dmCmd" value="spawn" placeholder="Buyruq (masalan: spawn)">
-                                </div>
-                                <button type="button" class="add-btn" id="runDmBtn">Menyu YAML yaratish</button>
-                                <pre class="tool-output" id="dmOutput"></pre>
-                            </article>
-
-                            <article class="mini-card">
-                                <div class="card-top">
-                                    <h4>Hologram Creator</h4>
-                                    <span class="mini-tag yellow">DecentHolograms</span>
-                                </div>
-                                <p>Ko‘p qatorli gologramma yaratish buyruqlarini ketma-ket tuzib beradi.</p>
-                                <input type="text" id="holoName" value="slayer_info" placeholder="Gologramma nomi">
-                                <textarea id="holoLines" rows="2" placeholder="Har bir qatorni yangi satrdan yozing">SlayerTeams Server
-Eng kuchli pluginlar</textarea>
-                                <button type="button" class="add-btn" id="runHoloBtn">Gologramma buyruqlari</button>
-                                <pre class="tool-output" id="holoOutput"></pre>
-                            </article>
-
-                            <article class="mini-card">
-                                <div class="card-top">
-                                    <h4>MOTD Creator</h4>
-                                    <span class="mini-tag red">Server List</span>
-                                </div>
-                                <p>2 qatorli markazlashtirilgan MOTD matni va `server.properties` formatini yaratadi.</p>
-                                <input type="text" id="motdLine1" value="SLAYERTEAMS NETWORK" placeholder="1-qator">
-                                <input type="text" id="motdLine2" value="1.21+ Survival • Custom Plugins" placeholder="2-qator">
-                                <button type="button" class="add-btn" id="runMotdBtn">MOTD yaratish</button>
-                                <pre class="tool-output" id="motdOutput"></pre>
-                            </article>
-
-                            <article class="mini-card">
-                                <div class="card-top">
-                                    <h4>SmallCaps &amp; Bold Generator</h4>
-                                    <span class="mini-tag yellow">Text Style</span>
-                                </div>
-                                <p>Matnni SmallCaps (`ꜱᴍᴀʟʟᴄᴀᴘꜱ`) yoki Minecraft Bold (`&amp;l...`) ko‘rinishiga o‘tkazadi.</p>
-                                <input type="text" id="styleInput" value="SlayerTeams VIP" placeholder="Matn kiriting">
-                                <select id="styleMode" aria-label="Uslub">
-                                    <option value="smallcaps">SmallCaps (ꜱᴍᴀʟʟᴄᴀᴘꜱ)</option>
-                                    <option value="bold">Minecraft Bold (&amp;l)</option>
-                                    <option value="bold_smallcaps">Bold + SmallCaps</option>
-                                </select>
-                                <button type="button" class="add-btn" id="runStyleBtn">Matnni o‘zgartirish</button>
-                                <pre class="tool-output" id="styleOutput"></pre>
-                            </article>
-
-                            <article class="mini-card">
-                                <div class="card-top">
-                                    <h4>YML Fixer &amp; Muammoni topish</h4>
-                                    <span class="mini-tag red">YAML / Debug</span>
-                                </div>
-                                <p>Tab belgilarini probelga almashtiradi, qo‘shtirnoq/bo‘sh joy xatolarini topib tozalaydi.</p>
-                                <textarea id="ymlInput" rows="3" placeholder="YAML kod yoki konsol xatosini kiriting...">menu_title: '&6Menyu
-	open_command: help
-slots: [0, 1, 2,]</textarea>
-                                <button type="button" class="add-btn" id="runYmlFixBtn">Muammoni topish va tuzatish</button>
-                                <pre class="tool-output" id="ymlOutput"></pre>
-                            </article>
-                        </div>
-
                         <div class="catalog-toolbar">
                             <input type="search" id="toolSearchInput" placeholder="150 ta kartadan qidirish (masalan: TPS, LuckPerms, Vault, GUI, Backup)...">
                             <select id="toolCategoryFilter" aria-label="Toifa bo‘yicha filtrlash">
@@ -284,23 +198,42 @@ slots: [0, 1, 2,]</textarea>
                 </section>
 
                 <section class="view-panel" id="view-chat">
-                    <div class="panel-box">
-                        <h3>Jamoa Chat</h3>
-                        <p class="panel-desc">Dasturchilar va texnik guruh o‘rtasidagi tezkor yozishmalar.</p>
-
-                        <div class="chat-box" id="chatBox">
-                            <div class="chat-msg">
-                                <strong>Dev_Akmal:</strong> Yangi plugin build tayyor, test serverga yuklandi.
+                    <div class="team-chat">
+                        <aside class="chat-channels">
+                            <div class="chat-channels-head">
+                                <span>SlayerTeams</span>
+                                <button type="button" aria-label="Yangi kanal">+</button>
                             </div>
-                            <div class="chat-msg">
-                                <strong>Builder_Timur:</strong> Spawn hududidagi konfiguratsiya ham yangilandi.
+                            <nav>
+                                <button type="button" class="chat-channel active" data-channel="umumiy"><span>#</span> umumiy</button>
+                                <button type="button" class="chat-channel" data-channel="loyihalar"><span>#</span> loyihalar</button>
+                                <button type="button" class="chat-channel" data-channel="minecraft"><span>#</span> minecraft</button>
+                                <button type="button" class="chat-channel" data-channel="support"><span>#</span> support</button>
+                            </nav>
+                        </aside>
+                        <div class="chat-main">
+                            <header class="chat-header">
+                                <div><strong id="chatChannelTitle"># umumiy</strong><small>Jamoa umumiy muhiti</small></div>
+                                <div class="chat-members"><span>A</span><span>AK</span><span>TM</span><small>+3</small></div>
+                            </header>
+                            <div class="chat-box" id="chatBox" aria-live="polite">
+                                <div class="chat-day"><span>Bugun</span></div>
+                                <article class="chat-message">
+                                    <div class="chat-avatar blue">AK</div>
+                                    <div><div class="chat-meta"><strong>Akmal</strong><time>09:42</time></div><p>Yangi plugin build tayyor, test serverga yuklandi.</p></div>
+                                </article>
+                                <article class="chat-message">
+                                    <div class="chat-avatar yellow">TM</div>
+                                    <div><div class="chat-meta"><strong>Timur</strong><time>09:47</time></div><p>Spawn hududidagi konfiguratsiya ham yangilandi.</p></div>
+                                </article>
                             </div>
+                            <form id="chatForm" class="chat-composer">
+                                <button type="button" class="chat-tool" aria-label="Fayl biriktirish">＋</button>
+                                <input type="text" id="chatInput" placeholder="# umumiy kanaliga xabar yozing" autocomplete="off">
+                                <button type="button" class="chat-tool" aria-label="Emoji">☺</button>
+                                <button type="submit" class="chat-send" aria-label="Yuborish">➤</button>
+                            </form>
                         </div>
-
-                        <form id="chatForm" class="task-form chat-form">
-                            <input type="text" id="chatInput" placeholder="Xabar yozing..." required>
-                            <button type="submit" class="add-btn">Yuborish</button>
-                        </form>
                     </div>
                 </section>
 

@@ -160,18 +160,44 @@ taskList.addEventListener('click', (event) => {
 const chatForm = document.getElementById('chatForm');
 const chatInput = document.getElementById('chatInput');
 const chatBox = document.getElementById('chatBox');
+const chatChannelTitle = document.getElementById('chatChannelTitle');
+const chatChannels = document.querySelectorAll('.chat-channel');
+let activeChatChannel = 'umumiy';
+
+chatChannels.forEach((channel) => {
+    channel.addEventListener('click', () => {
+        chatChannels.forEach((item) => item.classList.remove('active'));
+        channel.classList.add('active');
+        activeChatChannel = channel.dataset.channel;
+        chatChannelTitle.textContent = `# ${activeChatChannel}`;
+        chatInput.placeholder = `# ${activeChatChannel} kanaliga xabar yozing`;
+        chatInput.focus();
+    });
+});
 
 chatForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const msg = chatInput.value.trim();
     if (!msg) return;
 
-    const div = document.createElement('div');
-    div.className = 'chat-msg';
-    div.innerHTML = '<strong>Siz:</strong> ';
-    div.appendChild(document.createTextNode(msg));
-
-    chatBox.appendChild(div);
+    const accountKey = sessionStorage.getItem('slayer_desktop_account') || 'admin';
+    const accountLabels = {
+        admin: { initials: 'A', name: 'Administrator' },
+        'dev-akmal': { initials: 'AK', name: 'Akmal' },
+        'dev-timur': { initials: 'TM', name: 'Timur' }
+    };
+    const account = accountLabels[accountKey] || accountLabels.admin;
+    const article = document.createElement('article');
+    article.className = 'chat-message';
+    article.innerHTML = `
+        <div class="chat-avatar blue">${account.initials}</div>
+        <div>
+            <div class="chat-meta"><strong>${account.name}</strong><time>${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></div>
+            <p></p>
+        </div>
+    `;
+    article.querySelector('p').textContent = msg;
+    chatBox.appendChild(article);
     chatBox.scrollTop = chatBox.scrollHeight;
     chatInput.value = '';
     chatInput.focus();
