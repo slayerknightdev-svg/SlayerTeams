@@ -683,13 +683,21 @@ body {
 }
 
 .chat-call-actions > button {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border: 0;
     border-radius: 50%;
     background: transparent;
     color: #8ba0b3;
     cursor: pointer;
+}
+
+.chat-call-actions > button:nth-child(1),
+.chat-call-actions > button:nth-child(2),
+.chat-call-actions > button:nth-child(3) {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
 }
 
 .chat-call-actions > button:hover { color: #fff; background: #273340; }
@@ -744,9 +752,19 @@ body {
     border-radius: 999px;
     background: rgba(24, 24, 29, 0.92);
     color: white;
-    padding: 7px 10px;
-    font-size: 11px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 12px;
     cursor: pointer;
+}
+
+.meeting-controls button:nth-child(1),
+.meeting-controls button:nth-child(2),
+.meeting-controls button:nth-child(3) {
+    width: 52px;
+    height: 52px;
+    font-size: 13px;
 }
 
 .meeting-controls button.off {
