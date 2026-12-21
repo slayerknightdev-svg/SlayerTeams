@@ -1790,6 +1790,184 @@ body.tool-menu-active {
     align-self: end;
 }
 
+/* Professional dashboard pass */
+body {
+    background: #0b0d12;
+}
+
+.sidebar {
+    background: #11141b;
+    border-right: 1px solid #252936;
+}
+
+.sidebar-top {
+    height: 44px;
+}
+
+.desk-brand {
+    font-size: 16px;
+}
+
+.desk-brand .brand-badge {
+    border-radius: 9px;
+    background: #6366f1;
+    color: #fff;
+}
+
+.desk-brand span {
+    color: #a5b4fc;
+}
+
+.close-sidebar-btn {
+    border: 0;
+    background: transparent;
+    color: #8d95a5;
+}
+
+.sidebar-nav {
+    gap: 3px;
+    margin-top: 8px;
+}
+
+.side-divider {
+    color: #626979;
+    margin: 14px 10px 5px;
+    letter-spacing: .08em;
+}
+
+.side-link {
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    color: #969dab;
+    font-size: 13px;
+}
+
+.side-link:hover {
+    background: #1a1e28;
+    color: #edf0f7;
+}
+
+.side-link.active {
+    background: #24283a;
+    border: 0;
+    color: #fff;
+}
+
+.side-link.active .side-icon {
+    color: #8b93ff;
+}
+
+.desk-header {
+    margin: 0;
+    min-height: 68px;
+    border: 0;
+    border-bottom: 1px solid #252936;
+    border-radius: 0;
+    background: #11141b;
+}
+
+.desk-main {
+    background: #0b0d12;
+    padding: 28px 32px 48px;
+}
+
+.desk-welcome {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 0 22px;
+}
+
+.desk-badge {
+    border: 0;
+    background: #1e2332;
+    color: #9da6ff;
+    margin-bottom: 12px;
+}
+
+.desk-welcome h1 {
+    color: #f4f5f7;
+    font-size: 30px;
+    letter-spacing: -.03em;
+}
+
+.desk-welcome p {
+    color: #888f9d;
+}
+
+.desk-stats {
+    gap: 12px;
+}
+
+.stat-card {
+    min-height: 118px;
+    background: #141720;
+    border: 1px solid #282c38;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.stat-label {
+    color: #8d93a1;
+}
+
+.stat-value {
+    color: #f5f6fa;
+    font-size: 26px;
+}
+
+.stat-card:nth-child(even) .stat-value {
+    color: #f5f6fa;
+}
+
+.stat-note {
+    color: #656b79;
+}
+
+.panel-box {
+    background: #141720;
+    border: 1px solid #282c38;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.task-item,
+.task-form input {
+    background: #10131a;
+    border-color: #282c38;
+}
+
+.mini-navbar button {
+    color: #858b99;
+}
+
+.mini-navbar button:hover {
+    background: #1b1e27;
+    color: #fff;
+}
+
+.status-pill {
+    background: #17241d;
+    border: 1px solid #24432e;
+    color: #71d79a;
+}
+
+.developer-account {
+    margin-top: 8px;
+}
+
+.account-switcher {
+    background: #171a22;
+    border-color: #292d38;
+    border-radius: 10px;
+}
+
+.sidebar-footer {
+    border-top: 1px solid #252936;
+}
+
 @media (max-width: 960px) {
     .desk-main {
         padding-left: 18px;
