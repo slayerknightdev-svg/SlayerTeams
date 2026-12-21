@@ -268,6 +268,7 @@ chatForm.addEventListener('submit', (event) => {
 
 async function startMeeting({ video, screen = false }) {
     meetingStage.hidden = false;
+    document.getElementById('view-chat')?.classList.add('meeting-active');
     meetingStage.dataset.mode = screen ? 'screen' : (video ? 'video' : 'voice');
     meetingStatus.textContent = 'Ruxsat so‘ralmoqda...';
     try {
@@ -308,6 +309,7 @@ async function startMeeting({ video, screen = false }) {
         setTimeout(() => {
             if (meetingStatus.textContent.includes('Media') || meetingStatus.textContent.includes('ruxsati') || meetingStatus.textContent.includes('kerak') || meetingStatus.textContent.includes('qo‘llamaydi') || meetingStatus.textContent.includes('bekor')) {
                 meetingStage.hidden = true;
+                document.getElementById('view-chat')?.classList.remove('meeting-active');
             }
         }, 2200);
     }
@@ -335,6 +337,7 @@ leaveMeeting?.addEventListener('click', () => {
     screenStream = null;
     localVideo.srcObject = null;
     meetingStage.hidden = true;
+    document.getElementById('view-chat')?.classList.remove('meeting-active');
 });
 
 chatAttachBtn?.addEventListener('click', () => chatFileInput.click());
