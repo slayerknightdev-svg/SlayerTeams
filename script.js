@@ -6,6 +6,109 @@ const rotatingWords = document.querySelectorAll('.rotating-word');
 const contactForm = document.getElementById('contactForm');
 const contactStatus = document.getElementById('contactStatus');
 
+const serviceCards = document.querySelectorAll('.service-card[data-service]');
+const serviceMenuOverlay = document.getElementById('serviceMenuOverlay');
+const serviceMenuClose = document.getElementById('serviceMenuClose');
+const serviceMenuBadge = document.getElementById('serviceMenuBadge');
+const serviceMenuTitle = document.getElementById('serviceMenuTitle');
+const serviceMenuText = document.getElementById('serviceMenuText');
+const serviceMenuLinks = document.getElementById('serviceMenuLinks');
+
+const serviceMenus = {
+    web: {
+        badge: 'Web',
+        title: 'Websaytlar',
+        text: 'Loyiha maqsadingizga mos zamonaviy va tezkor web yechimlar.',
+        links: ['Landing page', 'Korporativ sayt', 'Portfolio va jamoa sayti', 'Admin panel']
+    },
+    plugins: {
+        badge: 'Java / Spigot',
+        title: 'Minecraft Pluginlar',
+        text: 'Serveringiz uchun maxsus Paper, Spigot yoki proxy tizimlar.',
+        links: ['Maxsus buyruqlar', 'Mini-o‘yinlar', 'Lobby va Survival tizimlari', 'Plugin konfiguratsiyasi']
+    },
+    ai: {
+        badge: 'AI Media',
+        title: 'AI Videolar',
+        text: 'Loyiha va jamoangiz uchun vizual kontent va promo materiallar.',
+        links: ['Loyiha treyleri', 'Promo rolik', 'YouTube intro', 'Vizual taqdimot']
+    },
+    packs: {
+        badge: 'Server Pack',
+        title: 'Minecraft Sborkalar',
+        text: 'Tayyor, sozlangan va balanslangan server paketlari.',
+        links: ['Survival', 'SkyBlock', 'Anarchy', 'BoxPvP']
+    },
+    support: {
+        badge: 'Texnik yordam',
+        title: 'Texnik muammolar',
+        text: 'Server yoki sayt bilan bog‘liq nosozliklarni aniqlash va tuzatish.',
+        links: ['TPS tushishi', 'Plugin konfliktlari', 'Konsol xatolari', 'Sayt nosozliklari']
+    }
+};
+
+function openServiceMenu(serviceKey) {
+    const menu = serviceMenus[serviceKey];
+    if (!menu || !serviceMenuOverlay) return;
+
+    serviceMenuBadge.textContent = menu.badge;
+    serviceMenuTitle.textContent = menu.title;
+    serviceMenuText.textContent = menu.text;
+    serviceMenuLinks.innerHTML = menu.links
+        .map((item) => `<button type="button" class="service-menu-link">${item}<span>→</span></button>`)
+        .join('');
+
+    serviceMenuOverlay.classList.add('open');
+    serviceMenuOverlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('service-menu-active');
+    serviceMenuClose?.focus();
+}
+
+function closeServiceMenu() {
+    if (!serviceMenuOverlay) return;
+    serviceMenuOverlay.classList.remove('open');
+    serviceMenuOverlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('service-menu-active');
+}
+
+serviceCards.forEach((card) => {
+    card.addEventListener('click', () => openServiceMenu(card.dataset.service));
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openServiceMenu(card.dataset.service);
+        }
+    });
+});
+
+serviceMenuClose?.addEventListener('click', closeServiceMenu);
+serviceMenuOverlay?.addEventListener('click', (event) => {
+    if (event.target === serviceMenuOverlay) closeServiceMenu();
+});
+serviceMenuLinks?.addEventListener('click', (event) => {
+    const link = event.target.closest('.service-menu-link');
+    if (!link) return;
+
+    const serviceType = document.getElementById('serviceType');
+    const menuTitle = serviceMenuTitle?.textContent || '';
+    if (serviceType) {
+        const typeMap = {
+            'Websaytlar': 'Websayt',
+            'Minecraft Pluginlar': 'Minecraft Plugin',
+            'Minecraft Sborkalar': 'Minecraft Sborka',
+            'AI Videolar': 'AI Video',
+            'Texnik muammolar': 'Muammoni bartaraf etish'
+        };
+        serviceType.value = typeMap[menuTitle] || serviceType.value;
+    }
+
+    closeServiceMenu();
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeServiceMenu();
+});
+
 if (menuBtn && menuList) {
     menuBtn.addEventListener('click', () => {
         const isOpen = menuList.classList.toggle('open');

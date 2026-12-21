@@ -41,7 +41,7 @@ body {
 }
 
 .sidebar {
-    width: 265px;
+    width: 280px;
     flex-shrink: 0;
     background: var(--panel-bg);
     border-right: 1px solid var(--border-color);
@@ -146,20 +146,96 @@ body {
     border-color: rgba(250, 204, 21, 0.35);
 }
 
-.side-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+.side-icon {
+    width: 19px;
+    height: 19px;
     flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.side-dot.yellow {
-    background: var(--accent-yellow);
+.developer-account {
+    position: relative;
+    margin-top: auto;
 }
 
-.side-dot.red {
-    background: var(--accent-red);
+.account-switcher {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: #16161b;
+    color: var(--white);
+    padding: 9px;
+    text-align: left;
+    cursor: pointer;
 }
+
+.account-avatar-large {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #0078d4;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.account-copy { min-width: 0; }
+.account-copy strong,
+.account-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-copy strong { font-size: 12px; }
+.account-copy small { color: var(--text-muted); font-size: 10px; margin-top: 2px; }
+.account-chevron { color: var(--text-muted); }
+
+.account-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 62px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: #1b1b21;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    padding: 6px;
+    z-index: 20;
+}
+
+.account-menu.open { display: grid; }
+
+.account-menu button {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--white);
+    padding: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.account-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+.account-menu button span {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #0078d4;
+    font-size: 9px;
+}
+.account-menu button b { font-size: 11px; }
 
 .sidebar-footer {
     display: flex;

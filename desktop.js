@@ -14,6 +14,48 @@ const sidebar = document.getElementById('sidebar');
 const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
 const closeSidebarBtn = document.getElementById('closeSidebarBtn');
 const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+const accountSwitcher = document.getElementById('accountSwitcher');
+const accountMenu = document.getElementById('accountMenu');
+const accountAvatar = document.getElementById('accountAvatar');
+const accountName = document.getElementById('accountName');
+const accountRole = document.getElementById('accountRole');
+
+const accounts = {
+    admin: { avatar: 'A', name: 'Administrator', role: 'To‘liq boshqaruv' },
+    'dev-akmal': { avatar: 'AK', name: 'Akmal — Developer', role: 'Plugin & backend' },
+    'dev-timur': { avatar: 'TM', name: 'Timur — Developer', role: 'Server & dizayn' }
+};
+
+function setAccount(accountKey) {
+    const account = accounts[accountKey] || accounts.admin;
+    accountAvatar.textContent = account.avatar;
+    accountName.textContent = account.name;
+    accountRole.textContent = account.role;
+    sessionStorage.setItem('slayer_desktop_account', accountKey);
+}
+
+const currentAccount = sessionStorage.getItem('slayer_desktop_account') || 'admin';
+setAccount(currentAccount);
+
+accountSwitcher?.addEventListener('click', () => {
+    const isOpen = accountMenu.classList.toggle('open');
+    accountSwitcher.setAttribute('aria-expanded', String(isOpen));
+});
+
+accountMenu?.querySelectorAll('[data-account]').forEach((button) => {
+    button.addEventListener('click', () => {
+        setAccount(button.dataset.account);
+        accountMenu.classList.remove('open');
+        accountSwitcher.setAttribute('aria-expanded', 'false');
+    });
+});
+
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('.developer-account')) {
+        accountMenu?.classList.remove('open');
+        accountSwitcher?.setAttribute('aria-expanded', 'false');
+    }
+});
 
 const viewMeta = {
     home: { title: 'Bosh sahifa', sub: 'SlayerTeams ish stoli markazi' },

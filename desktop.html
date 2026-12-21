@@ -20,41 +20,54 @@
 
             <nav class="sidebar-nav" id="sidebarNav">
                 <button type="button" class="side-link active" data-view="home">
-                    <span class="side-dot yellow"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5M9.5 20v-6h5v6"/></svg>
                     <span>Bosh sahifa</span>
                 </button>
                 <button type="button" class="side-link" data-view="tools">
-                    <span class="side-dot red"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5-5l2.2 2.2-3.4 3.4-2.2-2.2a4 4 0 0 0 5 5l7.4 7.4a2.1 2.1 0 0 0 3-3Z"/><path d="m5 19 4-4"/></svg>
                     <span>Minecraft Tools</span>
                 </button>
                 <button type="button" class="side-link" data-view="chat">
-                    <span class="side-dot yellow"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3-.5L4 20l1.1-4A8 8 0 1 1 21 11.5Z"/></svg>
                     <span>Chat</span>
                 </button>
                 <button type="button" class="side-link" data-view="support">
-                    <span class="side-dot red"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.6 1.9c-.9.6-1.4 1.1-1.4 2.1M12 17h.01"/></svg>
                     <span>Support</span>
                 </button>
 
                 <div class="side-divider">Qo‘shimcha bo‘limlar</div>
 
                 <button type="button" class="side-link" data-view="plugins">
-                    <span class="side-dot yellow"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4M16 3v4M5 7h14v4a7 7 0 0 1-14 0Z"/><path d="M12 18v3"/></svg>
                     <span>Pluginlar</span>
                 </button>
                 <button type="button" class="side-link" data-view="packs">
-                    <span class="side-dot red"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
                     <span>Sborkalar</span>
                 </button>
                 <button type="button" class="side-link" data-view="videos">
-                    <span class="side-dot yellow"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg>
                     <span>AI Videolar</span>
                 </button>
                 <button type="button" class="side-link" data-view="logs">
-                    <span class="side-dot red"></span>
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></svg>
                     <span>Konsol va Loglar</span>
                 </button>
             </nav>
+
+            <div class="developer-account" id="developerAccount">
+                <button type="button" class="account-switcher" id="accountSwitcher" aria-expanded="false">
+                    <span class="account-avatar-large" id="accountAvatar">A</span>
+                    <span class="account-copy"><strong id="accountName">Administrator</strong><small id="accountRole">To‘liq boshqaruv</small></span>
+                    <span class="account-chevron">⌄</span>
+                </button>
+                <div class="account-menu" id="accountMenu">
+                    <button type="button" data-account="admin"><span>A</span><b>Administrator</b></button>
+                    <button type="button" data-account="dev-akmal"><span>AK</span><b>Akmal — Developer</b></button>
+                    <button type="button" data-account="dev-timur"><span>TM</span><b>Timur — Developer</b></button>
+                </div>
+            </div>
 
             <div class="sidebar-footer">
                 <a href="index.html" class="side-action">Saytga qaytish</a>

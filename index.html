@@ -70,7 +70,7 @@
         </div>
 
         <div class="services-grid">
-            <article class="service-card anim-float">
+            <article class="service-card anim-float" data-service="web" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="service-top">
                     <span class="service-number">01</span>
                     <span class="service-tag">Web</span>
@@ -81,7 +81,7 @@
                 </p>
             </article>
 
-            <article class="service-card anim-float delay-1">
+            <article class="service-card anim-float delay-1" data-service="plugins" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="service-top">
                     <span class="service-number">02</span>
                     <span class="service-tag">Java / Spigot</span>
@@ -92,7 +92,7 @@
                 </p>
             </article>
 
-            <article class="service-card anim-float delay-2">
+            <article class="service-card anim-float delay-2" data-service="ai" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="service-top">
                     <span class="service-number">03</span>
                     <span class="service-tag">AI Media</span>
@@ -103,7 +103,7 @@
                 </p>
             </article>
 
-            <article class="service-card anim-float delay-3">
+            <article class="service-card anim-float delay-3" data-service="packs" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="service-top">
                     <span class="service-number">04</span>
                     <span class="service-tag">Server Pack</span>
@@ -114,7 +114,7 @@
                 </p>
             </article>
 
-            <article class="service-card service-card-wide anim-float">
+            <article class="service-card service-card-wide anim-float" data-service="support" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="service-top">
                     <span class="service-number">05</span>
                     <span class="service-tag">Texnik yordam</span>
@@ -343,6 +343,16 @@
             </form>
         </div>
     </section>
+
+    <div class="service-menu-overlay" id="serviceMenuOverlay" aria-hidden="true">
+        <div class="service-menu" role="dialog" aria-modal="true" aria-labelledby="serviceMenuTitle">
+            <button type="button" class="service-menu-close" id="serviceMenuClose" aria-label="Menyuni yopish">×</button>
+            <span class="service-menu-badge" id="serviceMenuBadge"></span>
+            <h2 id="serviceMenuTitle"></h2>
+            <p id="serviceMenuText"></p>
+            <div class="service-menu-links" id="serviceMenuLinks"></div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

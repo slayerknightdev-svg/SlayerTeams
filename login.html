@@ -8,31 +8,59 @@
 </head>
 <body>
 
-    <div class="login-wrapper">
-        <a href="index.html" class="back-link">← Bosh sahifaga qaytish</a>
+    <main class="m365-shell">
+        <a href="index.html" class="back-link">← SlayerTeams saytiga qaytish</a>
 
-        <div class="login-card">
-            <div class="login-header">
-                <div class="brand-badge">S</div>
-                <h1>Ish stoliga kirish</h1>
-                <p>SlayerTeams ish stoliga kirish uchun parolni kiriting</p>
+        <section class="sign-in-card" aria-labelledby="signInTitle">
+            <div class="tenant-mark" aria-hidden="true">
+                <span>S</span>
+            </div>
+
+            <div class="card-heading">
+                <span class="eyebrow">SlayerTeams Admin Hub</span>
+                <h1 id="signInTitle">Ish stoliga kirish</h1>
+                <p>Rol va akkauntni tanlab, parol bilan davom eting.</p>
             </div>
 
             <form id="loginForm" class="login-form">
+                <fieldset class="account-picker">
+                    <legend>Akkaunt turi</legend>
+                    <div class="account-options">
+                        <label class="account-option">
+                            <input type="radio" name="account" value="admin" checked>
+                            <span class="account-avatar admin">A</span>
+                            <span><strong>Administrator</strong><small>To‘liq boshqaruv</small></span>
+                        </label>
+                        <label class="account-option">
+                            <input type="radio" name="account" value="dev-akmal">
+                            <span class="account-avatar">AK</span>
+                            <span><strong>Akmal — Developer</strong><small>Plugin & backend</small></span>
+                        </label>
+                        <label class="account-option">
+                            <input type="radio" name="account" value="dev-timur">
+                            <span class="account-avatar">TM</span>
+                            <span><strong>Timur — Developer</strong><small>Server & dizayn</small></span>
+                        </label>
+                    </div>
+                </fieldset>
+
                 <div class="input-group">
                     <label for="password">Parol</label>
                     <div class="password-box">
-                        <input type="password" id="password" placeholder="Parolni kiriting..." required>
-                        <button type="button" id="togglePass" class="toggle-pass" aria-label="Parolni ko‘rsatish">Ko‘rish</button>
+                        <input type="password" id="password" placeholder="Akkaunt parolini kiriting" required>
+                        <button type="button" id="togglePass" class="toggle-pass" aria-label="Parolni ko‘rsatish">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
                     </div>
                 </div>
 
                 <p id="loginMessage" class="login-message" aria-live="polite"></p>
-
-                <button type="submit" class="submit-btn">Kirish</button>
+                <button type="submit" class="submit-btn">Kirish <span>→</span></button>
             </form>
-        </div>
-    </div>
+        </section>
+
+        <p class="login-foot">SlayerTeams xavfsiz ish stoli • 2026</p>
+    </main>
 
     <script src="login.js"></script>
 </body>
