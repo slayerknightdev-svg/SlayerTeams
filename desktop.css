@@ -2334,6 +2334,15 @@ body {
     gap: 7px;
 }
 
+#view-chat .chat-call-actions > .meeting-call-button,
+#view-chat .chat-call-actions > .meeting-call-button:hover {
+    width: 150px !important;
+    max-width: 150px !important;
+    height: 36px !important;
+    border-radius: 9px !important;
+    white-space: nowrap;
+}
+
 #view-chat .meeting-call-button svg {
     width: 16px;
     height: 16px;
@@ -2392,6 +2401,21 @@ body {
         linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
     background-size: 28px 28px;
     padding: 24px 30px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #353b49 transparent;
+}
+
+#view-chat .chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+#view-chat .chat-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#view-chat .chat-box::-webkit-scrollbar-thumb {
+    background: #353b49;
+    border-radius: 999px;
 }
 
 #view-chat .chat-day {
