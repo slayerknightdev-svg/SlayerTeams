@@ -675,29 +675,70 @@ const cards150Grid = document.getElementById('cards150Grid');
 const toolSearchInput = document.getElementById('toolSearchInput');
 const toolCategoryFilter = document.getElementById('toolCategoryFilter');
 const toolsCounter = document.getElementById('toolsCounter');
-
-const runnerCatEl = document.getElementById('runnerCat');
-const runnerTitleEl = document.getElementById('runnerTitle');
-const runnerMethodNameEl = document.getElementById('runnerMethodName');
-const runnerDescEl = document.getElementById('runnerDesc');
-const runnerParamInputEl = document.getElementById('runnerParamInput');
-const executeRunnerBtn = document.getElementById('executeRunnerBtn');
-const copyRunnerBtn = document.getElementById('copyRunnerBtn');
-const runnerOutputEl = document.getElementById('runnerOutput');
+const toolCardOverlay = document.getElementById('toolCardOverlay');
+const closeToolMenuBtn = document.getElementById('closeToolMenuBtn');
+const toolMenuCategory = document.getElementById('toolMenuCategory');
+const toolMenuTitle = document.getElementById('toolMenuTitle');
+const toolMenuDescription = document.getElementById('toolMenuDescription');
+const toolMenuMethod = document.getElementById('toolMenuMethod');
+const toolMenuParam = document.getElementById('toolMenuParam');
+const toolMenuPresets = document.getElementById('toolMenuPresets');
+const toolMenuGenerate = document.getElementById('toolMenuGenerate');
+const toolMenuCopy = document.getElementById('toolMenuCopy');
+const toolMenuDownload = document.getElementById('toolMenuDownload');
+const toolMenuOutput = document.getElementById('toolMenuOutput');
+const toolMenuGuide = document.getElementById('toolMenuGuide');
 
 let selectedCardObj = CARDS_150[0];
 
-function selectAndRunCard(card) {
+const categoryPresets = {
+    'Plugins & API': ['core', 'slayer', 'homes', 'ranks'],
+    'GUI & Menus': ['main', 'shop', 'spawn', 'admin'],
+    'Performance & TPS': ['survival', 'lobby', 'skyblock', 'proxy'],
+    'Permissions & Ranks': ['vip', 'mvp', 'staff', 'default'],
+    'Economy & Crates': ['mythic', 'daily', 'vote', 'spawn'],
+    'World & Regions': ['spawn', 'pvp', 'shop', 'arena'],
+    'YAML & Config Fixer': ['config.yml', 'menu.yml', 'settings.yml', 'latest.log'],
+    'Security & AntiCheat': ['core', 'rcon', 'network', 'ops'],
+    'Proxy & Network': ['lobby', 'survival', 'skyblock', 'fallback'],
+    'Media, MOTD & Text': ['SLAYERTEAMS', 'NEW EVENT', 'VIP', 'SERVER']
+};
+
+function generateToolOutput(card = selectedCardObj) {
+    if (!card || !toolMenuOutput) return;
+    toolMenuOutput.textContent = card.run(toolMenuParam ? toolMenuParam.value.trim() : '');
+}
+
+function openToolCardMenu(card) {
     selectedCardObj = card;
-    if (runnerCatEl) runnerCatEl.textContent = `${card.numLabel} • ${card.cat}`;
-    if (runnerTitleEl) runnerTitleEl.textContent = card.title;
-    if (runnerMethodNameEl) runnerMethodNameEl.textContent = `method: ${card.methodName}()`;
-    if (runnerDescEl) runnerDescEl.textContent = card.desc;
-    if (runnerOutputEl) {
-        const paramVal = runnerParamInputEl ? runnerParamInputEl.value.trim() : '';
-        runnerOutputEl.textContent = card.run(paramVal);
-    }
+    toolMenuCategory.textContent = `${card.numLabel} • ${card.cat}`;
+    toolMenuTitle.textContent = card.title.replace(/ #\d+$/, '');
+    toolMenuDescription.textContent = card.desc.replace(`${card.cat}: `, '');
+    toolMenuMethod.textContent = `method: ${card.methodName}()`;
+    toolMenuParam.value = '';
+    toolMenuPresets.innerHTML = (categoryPresets[card.cat] || ['default', 'survival', 'lobby'])
+        .map((preset) => `<button type="button" data-preset="${preset}">${preset}</button>`)
+        .join('');
+    toolMenuGuide.innerHTML = `
+        <ol>
+            <li>Parametr maydoniga kerakli server, hudud, guruh yoki fayl nomini kiriting.</li>
+            <li><b>Natija yaratish</b> tugmasini bosib undan foydalanish uchun tayyor shablonni oling.</li>
+            <li>Natijani nusxalang yoki saqlang; serverga qo‘llashdan oldin zaxira oling.</li>
+        </ol>
+        <p><b>Eng kerakli:</b> parametrni to‘g‘ri kiriting, natijani tekshirib, keyin server yoki konfiguratsiyaga qo‘llang.</p>
+    `;
+    generateToolOutput(card);
+    toolCardOverlay.classList.add('open');
+    toolCardOverlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('tool-menu-active');
     render150Cards();
+    setTimeout(() => toolMenuParam.focus(), 80);
+}
+
+function closeToolCardMenu() {
+    toolCardOverlay.classList.remove('open');
+    toolCardOverlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('tool-menu-active');
 }
 
 function render150Cards() {
@@ -724,6 +765,8 @@ function render150Cards() {
     filtered.forEach((card) => {
         const div = document.createElement('article');
         div.className = `mc-tool-card${selectedCardObj && selectedCardObj.id === card.id ? ' selected' : ''}`;
+        div.setAttribute('role', 'button');
+        div.setAttribute('tabindex', '0');
         div.innerHTML = `
             <div class="mc-card-top">
                 <span class="mc-card-num">${card.numLabel}</span>
@@ -733,7 +776,13 @@ function render150Cards() {
             <p>${card.desc}</p>
             <div class="mc-method-badge">fn ${card.methodName}()</div>
         `;
-        div.addEventListener('click', () => selectAndRunCard(card));
+        div.addEventListener('click', () => openToolCardMenu(card));
+        div.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openToolCardMenu(card);
+            }
+        });
         cards150Grid.appendChild(div);
     });
 }
@@ -741,27 +790,51 @@ function render150Cards() {
 if (toolSearchInput) toolSearchInput.addEventListener('input', render150Cards);
 if (toolCategoryFilter) toolCategoryFilter.addEventListener('change', render150Cards);
 
-if (executeRunnerBtn) {
-    executeRunnerBtn.addEventListener('click', () => {
-        if (!selectedCardObj || !runnerOutputEl) return;
-        const paramVal = runnerParamInputEl ? runnerParamInputEl.value.trim() : '';
-        runnerOutputEl.textContent = selectedCardObj.run(paramVal);
-    });
-}
+closeToolMenuBtn?.addEventListener('click', closeToolCardMenu);
+toolCardOverlay?.addEventListener('click', (event) => {
+    if (event.target === toolCardOverlay) closeToolCardMenu();
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeToolCardMenu();
+});
 
-if (copyRunnerBtn && runnerOutputEl) {
-    copyRunnerBtn.addEventListener('click', () => {
-        const text = runnerOutputEl.textContent || '';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(() => {});
-        }
-        copyRunnerBtn.textContent = 'Nusxalandi';
-        setTimeout(() => {
-            copyRunnerBtn.textContent = 'Natijani nusxalash';
-        }, 1200);
-    });
-}
+toolMenuPresets?.addEventListener('click', (event) => {
+    const preset = event.target.closest('[data-preset]');
+    if (!preset) return;
+    toolMenuParam.value = preset.dataset.preset;
+    generateToolOutput();
+});
 
-if (cards150Grid) {
-    selectAndRunCard(CARDS_150[0]);
-}
+toolMenuParam?.addEventListener('input', () => generateToolOutput(selectedCardObj));
+toolMenuGenerate?.addEventListener('click', () => generateToolOutput(selectedCardObj));
+
+toolMenuCopy?.addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(toolMenuOutput.textContent || '');
+        toolMenuCopy.textContent = 'Nusxalandi';
+        setTimeout(() => { toolMenuCopy.textContent = 'Nusxalash'; }, 1200);
+    } catch {
+        toolMenuCopy.textContent = 'Nusxalanmadi';
+    }
+});
+
+toolMenuDownload?.addEventListener('click', () => {
+    const blob = new Blob([toolMenuOutput.textContent || ''], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${selectedCardObj.methodName}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+});
+
+document.querySelectorAll('[data-tool-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-tool-tab]').forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('toolTabWork').classList.toggle('active', tab.dataset.toolTab === 'work');
+        document.getElementById('toolTabGuide').classList.toggle('active', tab.dataset.toolTab === 'guide');
+    });
+});
+
+if (cards150Grid) render150Cards();

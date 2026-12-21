@@ -176,23 +176,6 @@
                             </select>
                         </div>
 
-                        <div class="runner-box" id="activeMethodRunner">
-                            <div class="runner-head">
-                                <div>
-                                    <span class="mini-tag yellow" id="runnerCat">Tanlangan metod</span>
-                                    <h4 id="runnerTitle">Kartani tanlang</h4>
-                                </div>
-                                <code id="runnerMethodName">method: selectCard()</code>
-                            </div>
-                            <p id="runnerDesc">Quyidagi 150 ta kartadan birini bosing — uning metodi shu yerda ishga tushadi.</p>
-                            <div class="runner-controls">
-                                <input type="text" id="runnerParamInput" placeholder="Parametr kiriting (masalan: survival, 1.21.4, vip, spawn)...">
-                                <button type="button" class="add-btn" id="executeRunnerBtn">Metodni bajarish</button>
-                                <button type="button" class="copy-mini-btn" id="copyRunnerBtn">Natijani nusxalash</button>
-                            </div>
-                            <pre class="tool-output large" id="runnerOutput">// Natija shu yerda ko‘rinadi</pre>
-                        </div>
-
                         <div class="cards-150-grid" id="cards150Grid"></div>
                     </div>
                 </section>
@@ -340,6 +323,41 @@
                 </section>
             </main>
         </div>
+    </div>
+
+    <div class="tool-card-overlay" id="toolCardOverlay" aria-hidden="true">
+        <section class="tool-card-menu" role="dialog" aria-modal="true" aria-labelledby="toolMenuTitle">
+            <header class="tool-menu-header">
+                <div>
+                    <span class="tool-menu-category" id="toolMenuCategory"></span>
+                    <h2 id="toolMenuTitle"></h2>
+                </div>
+                <button type="button" id="closeToolMenuBtn" class="tool-menu-close" aria-label="Menyuni yopish">×</button>
+            </header>
+            <p class="tool-menu-description" id="toolMenuDescription"></p>
+            <code class="tool-menu-method" id="toolMenuMethod"></code>
+
+            <div class="tool-menu-tabs" role="tablist">
+                <button type="button" class="active" data-tool-tab="work">Ish maydoni</button>
+                <button type="button" data-tool-tab="guide">Qo‘llanma</button>
+            </div>
+
+            <div class="tool-menu-tab-panel active" id="toolTabWork">
+                <label for="toolMenuParam">Asosiy parametr</label>
+                <input type="text" id="toolMenuParam" placeholder="Masalan: survival, vip, spawn, lobby">
+                <div class="tool-presets" id="toolMenuPresets" aria-label="Tezkor parametrlar"></div>
+                <div class="tool-menu-actions">
+                    <button type="button" id="toolMenuGenerate" class="tool-primary-action">Natija yaratish</button>
+                    <button type="button" id="toolMenuCopy" class="tool-secondary-action">Nusxalash</button>
+                    <button type="button" id="toolMenuDownload" class="tool-secondary-action">Saqlash</button>
+                </div>
+                <pre class="tool-menu-output" id="toolMenuOutput">// Natija shu yerda ko‘rinadi</pre>
+            </div>
+
+            <div class="tool-menu-tab-panel" id="toolTabGuide">
+                <div id="toolMenuGuide" class="tool-menu-guide"></div>
+            </div>
+        </section>
     </div>
 
     <script src="desktop.js"></script>
