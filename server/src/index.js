@@ -1,0 +1,90 @@
+import express from 'express';
+import cors from 'cors';
+import { createServer } from 'node:http';
+import { WebSocketServer } from 'ws';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const dataDir = path.resolve(__dirname, '../../data');
+const dataFile = path.join(dataDir, 'data.json');
+
+const seed = {
+  services: [
+    { id: 1, title: 'Minecraft Pluginlar', text: 'Paper, Spigot va BungeeCord uchun maxsus tizimlar.', icon: 'P' },
+    { id: 2, title: 'Zamonaviy Websaytlar', text: 'Serverlar va jamoalar uchun tezkor, moslashuvchan saytlar.', icon: 'W' },
+    { id: 3, title: 'Minecraft Sborkalar', text: 'Survival, SkyBlock va PvP uchun tayyor server paketlari.', icon: 'S' },
+    { id: 4, title: 'AI Videolar', text: 'Loyiha treyleri, promo va taqdimot roliklari.', icon: 'A' }
+  ],
+  messages: [
+    { id: 1, author: 'SlayerTeams', text: 'Xush kelibsiz! Loyihangiz haqida shu yerda yozing.', sentAt: '09:30', mine: false }
+  ]
+};
+
+await mkdir(dataDir, { recursive: true });
+try {
+  await readFile(dataFile, 'utf8');
+} catch {
+  await writeFile(dataFile, JSON.stringify(seed, null, 2));
+}
+
+async function getData() {
+  return JSON.parse(await readFile(dataFile, 'utf8'));
+}
+
+async function saveData(data) {
+  await writeFile(dataFile, JSON.stringify(data, null, 2));
+}
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+app.get('/api/services', async (_req, res) => {
+  const data = await getData();
+  res.json(data.services);
+});
+
+app.get('/api/messages', async (_req, res) => {
+  const data = await getData();
+  res.json(data.messages);
+});
+
+app.post('/api/messages', async (req, res) => {
+  const text = String(req.body.text || '').trim();
+  if (!text) return res.status(400).json({ error: 'Xabar bo‘sh bo‘lmasligi kerak.' });
+
+  const data = await getData();
+  const message = {
+    id: Date.now(),
+    author: 'Siz',
+    text: text.slice(0, 2000),
+    sentAt: new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }),
+    mine: true
+  };
+  data.messages.push(message);
+  await saveData(data);
+
+  wss.clients.forEach((client) => {
+    if (client.readyState === 1) client.send(JSON.stringify({ type: 'message', message }));
+  });
+  res.status(201).json(message);
+});
+
+app.use((error, _req, res, _next) => {
+  console.error(error);
+  res.status(500).json({ error: 'Serverda kutilmagan xatolik.' });
+});
+
+const httpServer = createServer(app);
+const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+
+wss.on('connection', (socket) => {
+  socket.send(JSON.stringify({ type: 'connected' }));
+});
+
+const port = Number(process.env.PORT || 4000);
+httpServer.listen(port, () => console.log(`SlayerTeams API: http://localhost:${port}`));

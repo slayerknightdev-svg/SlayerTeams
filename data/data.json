@@ -1,0 +1,37 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "title": "Minecraft Pluginlar",
+      "text": "Paper, Spigot va BungeeCord uchun maxsus tizimlar.",
+      "icon": "P"
+    },
+    {
+      "id": 2,
+      "title": "Zamonaviy Websaytlar",
+      "text": "Serverlar va jamoalar uchun tezkor, moslashuvchan saytlar.",
+      "icon": "W"
+    },
+    {
+      "id": 3,
+      "title": "Minecraft Sborkalar",
+      "text": "Survival, SkyBlock va PvP uchun tayyor server paketlari.",
+      "icon": "S"
+    },
+    {
+      "id": 4,
+      "title": "AI Videolar",
+      "text": "Loyiha treyleri, promo va taqdimot roliklari.",
+      "icon": "A"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "author": "SlayerTeams",
+      "text": "Xush kelibsiz! Loyihangiz haqida shu yerda yozing.",
+      "sentAt": "09:30",
+      "mine": false
+    }
+  ]
+}
