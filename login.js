@@ -4,9 +4,7 @@ const togglePassBtn = document.getElementById('togglePass');
 const loginMessage = document.getElementById('loginMessage');
 
 const ACCESS_PASSWORDS = {
-    admin: 'SlayerAdmin2026!',
-    'dev-akmal': 'AkmalDev2026!',
-    'dev-timur': 'TimurDev2026!'
+    admin: 'SlayerAdmin2026!'
 };
 const AUTH_SESSION_KEY = 'slayer_desktop_auth';
 const ACCOUNT_SESSION_KEY = 'slayer_desktop_account';

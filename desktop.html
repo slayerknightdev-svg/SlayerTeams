@@ -64,8 +64,6 @@
                 </button>
                 <div class="account-menu" id="accountMenu">
                     <button type="button" data-account="admin"><span>A</span><b>Administrator</b></button>
-                    <button type="button" data-account="dev-akmal"><span>AK</span><b>Akmal — Developer</b></button>
-                    <button type="button" data-account="dev-timur"><span>TM</span><b>Timur — Developer</b></button>
                 </div>
             </div>
 
@@ -192,14 +190,13 @@
                             <nav>
                                 <button type="button" class="chat-channel active" data-channel="umumiy">
                                     <span class="chat-list-avatar blue">ST</span>
-                                    <span class="chat-list-copy"><strong>Slayer Teams</strong><small>Yangi build tayyor...</small></span>
-                                    <time>09:47</time>
+                                    <span class="chat-list-copy"><strong>Slayer Teams</strong><small>Xabarlar shu yerda ko‘rinadi</small></span>
                                 </button>
                             </nav>
                         </aside>
                         <div class="chat-main">
                             <header class="chat-header">
-                                <div class="chat-peer"><span class="chat-list-avatar blue">ST</span><div><strong id="chatChannelTitle">Slayer Teams</strong><small>Jamoa chat • 3 ta a'zo</small></div></div>
+                                <div class="chat-peer"><span class="chat-list-avatar blue">ST</span><div><strong id="chatChannelTitle">Slayer Teams</strong><small>Jamoa chat</small></div></div>
                                 <div class="chat-call-actions">
                                     <button type="button" id="startVoiceCall" title="Ovozli qo‘ng‘iroq">☎</button>
                                     <button type="button" id="startVideoCall" title="Video qo‘ng‘iroq">▢</button>
@@ -220,14 +217,10 @@
                             </div>
                             <div class="chat-box" id="chatBox" aria-live="polite">
                                 <div class="chat-day"><span>Bugun</span></div>
-                                <article class="chat-message">
-                                    <div class="chat-avatar blue">AK</div>
-                                    <div class="chat-bubble"><div class="chat-meta"><strong>Jamoa</strong></div><p>Yangi plugin build tayyor, test serverga yuklandi.</p><time>09:42 ✓✓</time></div>
-                                </article>
-                                <article class="chat-message">
-                                    <div class="chat-avatar yellow">TM</div>
-                                    <div class="chat-bubble"><div class="chat-meta"><strong>Texnik guruh</strong></div><p>Spawn hududidagi konfiguratsiya ham yangilandi.</p><time>09:47 ✓✓</time></div>
-                                </article>
+                                <div class="chat-empty-state" id="chatEmptyState">
+                                    <strong>Jamoa bilan suhbatni boshlang</strong>
+                                    <span>Xabar yozing yoki jamoaga fayl yuboring.</span>
+                                </div>
                             </div>
                             <form id="chatForm" class="chat-composer">
                                 <button type="button" class="chat-tool" id="chatAttachBtn" aria-label="Fayl biriktirish">＋</button>

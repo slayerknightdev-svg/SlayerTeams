@@ -21,9 +21,7 @@ const accountName = document.getElementById('accountName');
 const accountRole = document.getElementById('accountRole');
 
 const accounts = {
-    admin: { avatar: 'A', name: 'Administrator', role: 'To‘liq boshqaruv' },
-    'dev-akmal': { avatar: 'AK', name: 'Akmal — Developer', role: 'Plugin & backend' },
-    'dev-timur': { avatar: 'TM', name: 'Timur — Developer', role: 'Server & dizayn' }
+    admin: { avatar: 'A', name: 'Administrator', role: 'To‘liq boshqaruv' }
 };
 
 function setAccount(accountKey) {
@@ -178,14 +176,13 @@ let screenStream = null;
 function accountInfo() {
     const accountKey = sessionStorage.getItem('slayer_desktop_account') || 'admin';
     const accountLabels = {
-        admin: { initials: 'A', name: 'Administrator' },
-        'dev-akmal': { initials: 'AK', name: 'Akmal' },
-        'dev-timur': { initials: 'TM', name: 'Timur' }
+        admin: { initials: 'A', name: 'Administrator' }
     };
     return accountLabels[accountKey] || accountLabels.admin;
 }
 
 function appendChatMessage(message, sender = accountInfo()) {
+    document.getElementById('chatEmptyState')?.remove();
     const current = accountInfo();
     const mine = sender.name === current.name;
     const article = document.createElement('article');

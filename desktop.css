@@ -1635,6 +1635,25 @@ body.tool-menu-active {
     min-height: 0;
 }
 
+.chat-empty-state {
+    min-height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 6px;
+    color: #d7dde7;
+    text-align: center;
+}
+
+.chat-empty-state strong {
+    font-size: 15px;
+}
+
+.chat-empty-state span {
+    color: #818b99;
+    font-size: 12px;
+}
+
 .chat-composer {
     align-self: end;
 }
